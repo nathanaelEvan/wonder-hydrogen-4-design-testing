@@ -30,3 +30,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [AllTrails weather](https://mobbin.com/screens/2c760f30-efd0-4ba8-b0fd-7cb570024575) — cuaca ringkas ikon + suhu + kondisi. Diambil: pil cuaca (Kartu Cuaca) di samping look.
 - Mobbin [ASOS empty](https://mobbin.com/screens/13dba446-bd8c-4b49-b2e5-73dd2aa903b8) — keadaan kosong dengan satu ikon gantungan + satu aksi. Diambil untuk state lemari baru.
 - Varian A (kartu look penuh lebar tanpa strip minggu) disimpan di [T06-beranda-varian-A.jpg](variants/T06-beranda-varian-A.jpg) dan dihapus dari canvas; dipilih B (strip minggu + kartu look dengan info di samping).
+
+## T07 Lemari — 2026-12-05
+- Mobbin [Alta closet](https://mobbin.com/screens/f6d1528a-3755-47b4-8f44-b9f6cb35c317) — search pill di atas, chip filter kategori horizontal, grid 3 kolom foto potong.
+- Mobbin [Whering wardrobe](https://mobbin.com/screens/c53e1545-692b-4996-87da-7ec8ccb483c6) — FAB `+` di kanan bawah di atas navigation bar, badge status di sudut kartu.
+- Mobbin [Doji select top](https://mobbin.com/screens/e5c3c553-3e05-4d8b-8b3a-a2525592157c) — chip filter warna/kategori ringkas.
+- Diambil: grid 3 kolom `KartuBaju` + `SearchField` + chip filter + tombol urutkan "Jarang dipakai" + FAB `+`. Varian B (daftar `ListRow` + `SegmentedButton`) disimpan di [T07-lemari-variant-b.jpg](variants/T07-lemari-variant-b.jpg) dan dihapus dari canvas.
