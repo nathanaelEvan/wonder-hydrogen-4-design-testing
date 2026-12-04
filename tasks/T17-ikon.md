@@ -1,4 +1,4 @@
-status: claimed
+status: done
 owner: claude
 depends: T01
 claimed_at: 2026-12-04T19:45:28Z
@@ -20,4 +20,6 @@ Semua ikon app memakai **Kubai Icons gaya linear** (24 grid). Lokasi lokal:
   ke Wonder dengan `create_icons`. Daftar nama ikon + dipakai di mana: tulis di `design/ICONS.md`.
 
 ## Hasil
--
+- 55 ikon outline + 4 fill (tab aktif) diekspor stroke 1.75, `currentColor`, ke `design/icons/`; semuanya diunggah ke Wonder (`outline/*`, `fill/*` → `Outline*`, `Fill*`).
+- `design/ICONS.md`: daftar ikon + dipakai di mana.
+- Padanan draft: daur ulang = `repeat`, sepatu = `footprints` (tidak ada gambar baru; Kubai tidak menggambar barang spesifik).

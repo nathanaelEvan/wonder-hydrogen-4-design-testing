@@ -28,7 +28,7 @@ Repo ini hanya desain (tidak ada kode app). Canvas = tempat desain; repo = sumbe
 | Language and locale | Indonesian, id-ID (Rp 12.400, 1,5 kg) | draft |
 | Copy register | casual, "kamu" | draft |
 | Text selection | off everywhere; fields only | draft |
-| Icons | Kubai Icons linear, 24 grid, stroke 1.75; `outline` normal, `fill` untuk tab aktif | draft |
+| Icons | Kubai Icons linear, 24 grid, stroke 1.75; `outline` normal, `fill` untuk tab aktif (lihat ICONS.md) | draft |
 | Stack | belum ada kode (desain saja); target nanti PWA web | draft |
 | Browser target | evergreen, Baseline newly available; Limited availability keeps its fallback | draft |
 
