@@ -1,29 +1,38 @@
-# Ringkasan run semalam (claude)
+# Ringkasan run semalam
 
-_Draft, diperbarui sepanjang run. PC dijadwalkan force shutdown 05:00 WIB; isi terakhir di sini
-adalah kondisi terakhir yang sempat di-push._
+_Ditulis claude di akhir run, 2026-12-05 dini hari. Semua task (T00–T17) berstatus `done`._
+_Pembagian: claude T00–T02, T04, T06, T08, T10, T12, T14–T17; gemini T03, T05, T07, T09, T11, T13._
 
 ## Yang jadi
-- **T00 Setup**: file Wonder "Lemari Muter" + halaman `00 Foundation`, `01 Components`.
-  Id ada di `design/DESIGN.md`.
-- **T01 Arah visual**: arah A "Lemari Pop" dipilih (dari A/B/C). Plus Jakarta Sans 400/700,
-  hijau daun `#1E6B45` + aksen lime `#C8F169`, netral hangat, radius 8/12/16/28/full, tombol pill.
-  Referensi Mobbin di `design/REFERENCES.md`.
-- **T02 Tokens**: `design/tokens.css` (4 tier) + design tokens di Wonder; skala tipe 12 gaya;
-  cek kontras `check-tokens.mjs` 124 pass / 0 fail.
-- **T17 Ikon**: 55 ikon Kubai linear (stroke 1.75) + 4 varian fill untuk nav aktif;
-  daftar di `design/ICONS.md`, SVG di `design/icons/`.
-- **T04 Komponen app**: 11 main component di `01 Components` (lihat bagian "Custom" di
-  `design/COMPONENTS.md`).
+- **Wonder file "Lemari Muter"** (id di `design/DESIGN.md`): `00 Foundation`, `01 Components`, lalu satu
+  halaman per task (`T05 Onboarding` … `T15 Prototype`).
+- **Fondasi**: arah visual A "Lemari Pop" (Plus Jakarta Sans 400/700, hijau daun + aksen lime, netral
+  hangat, tombol pill), token 4 tier (`design/tokens.css` + Wonder), skala tipe 12 gaya, kontras 124/0.
+- **Ikon**: 55 ikon Kubai linear (stroke 1.75) + 4 fill untuk nav aktif (`design/ICONS.md`).
+- **Komponen**: dasar (T03) + 11 komponen app (T04) + TombolShutter (T08). Inventaris di `design/COMPONENTS.md`.
+- **Layar** (artboard 412×915, tiap layar dengan state-nya): Onboarding, Beranda, Lemari, Tambah baju
+  (kamera, cek detail, gagal deteksi, izin ditolak), Detail baju, Padu padan, Planner, Lepas baju (4 langkah),
+  Lacak donasi (berjalan, selesai + pesan penerima), Dampak.
+- **Prototype (T15)**: 4 prototype klik di halaman `T15 Prototype`: 1a Tambah baju, 1b Padu padan,
+  2a Lepas baju, 2b Lacak donasi.
+- **Review (T16)**: NavigationBar dapat varian tab aktif, Checkbox dapat state kosong, foto/nama yang tidak
+  cocok di Lemari dan Detail baju diperbaiki.
+- Referensi Mobbin per task di `design/REFERENCES.md`; varian yang tidak dipilih di `design/variants/`.
 
-## Keputusan draft (perlu dicek user)
-- Nama app tetap "Lemari Muter" (nama kerja PRD).
-- Artboard 412×915 tanpa status bar; safe area 16, grid 4, target 48.
-- Ikon pengganti: daur ulang → `repeat`, sepatu → `footprints` (Kubai belum punya ikon persis).
-- State komponen dimodelkan lewat properti visibility/icon/style, bukan varian struktur
-  (batasan Wonder).
-- Tombol di EmptyState masih digambar manual; ganti ke instance Button T03 setelah T03 selesai.
+## Keputusan draft (perlu dicek)
+- Nama app tetap "Lemari Muter" (nama kerja PRD). Artboard tanpa status bar; safe area 16, grid 4, target 48.
+- "Cocok untuk" (Panas / Hujan / Ruang ber-AC) menggantikan musim, karena iklim tropis.
+- Ikon pengganti: daur ulang → `repeat`, sepatu → `footprints`.
+- Mitra dan penerima fiktif: Lemari Berbagi, Rumah Kain Nusantara, Pojok Pakai Lagi, Mitra Lingkar Sandang,
+  Serat Ulang Bandung, Bank Tekstil Kiaracondong; penerima "Rani".
+- Prototype dipecah jadi 4 karena batas Wonder 131 KB kode per prototype (15 frame = 362 KB).
+  Onboarding 1, Beranda, Detail baju dan Planner tetap frame statis.
+- Varian NavigationBar hanya mengubah gaya; ikon tab non-Beranda tetap outline saat aktif.
 
-## Yang macet / belum
-- T03 (komponen dasar) dikerjakan Gemini; layar T05–T14 menunggu T03.
-- Status task terakhir: lihat header tiap file di `tasks/`.
+## Yang belum / perlu keputusan
+- **SelHariPlanner** belum punya properti foto, jadi thumbnail Planner semua sama. Perlu properti di main.
+- Lemari: dua kartu jeans masih memakai foto yang sama. Detail baju: hitungan pakai dan jumlah item
+  di look belum konsisten.
+- Tombol di EmptyState masih digambar manual; belum instance Button.
+- Aksi "Ganti" di banner Planner masih teks, belum Button.
+- Rincian lengkap di bagian Hasil `tasks/T16-review.md`.
