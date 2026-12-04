@@ -11,19 +11,21 @@
 /* ================================================================ 1. PRIMITIVES (never in components)
    Replace with the project's palette. Neutrals are tinted a little toward the brand hue. */
 :root {
+  /* warm neutrals ("kain mentah"), tinted slightly toward the brand's yellow-green */
   --p-neutral-0: #ffffff;
-  --p-neutral-50: #f6f7f7;
-  --p-neutral-100: #eceeee;
-  --p-neutral-200: #dde0e0;
-  --p-neutral-300: #c3c8c8;
-  --p-neutral-400: #9aa1a1;
-  --p-neutral-500: #737b7b;   /* icons and control outlines only (3:1), never text */
-  --p-neutral-550: #636b6b;   /* smallest text that still clears 4.5:1 on canvas, surface-01 and -02 */
-  --p-neutral-600: #565d5d;
-  --p-neutral-700: #3e4444;
-  --p-neutral-800: #2a2e2e;
-  --p-neutral-900: #1a1d1d;
-  --p-neutral-950: #111313;
+  --p-neutral-50: #f7f5ef;
+  --p-neutral-100: #eeebe3;
+  --p-neutral-200: #e2ded3;
+  --p-neutral-300: #c9c4b7;
+  --p-neutral-400: #a09a8d;
+  --p-neutral-500: #7a7468;   /* icons and control outlines only (3:1), never text */
+  --p-neutral-550: #67625a;   /* smallest text that still clears 4.5:1 on canvas, surface-01 and -02 */
+  --p-neutral-600: #5a554b;
+  --p-neutral-700: #423e36;
+  --p-neutral-800: #2d2a25;
+  --p-neutral-900: #1d1b18;
+  --p-neutral-950: #12110f;
+  --p-lime-100: #edfbcf; --p-lime-300: #c8f169; --p-lime-400: #b2e04a;
   --p-red-50: #fdeceb;  --p-red-600: #c62f26;  --p-red-700: #a3241c; --p-red-300: #f19b94;
   --p-amber-50: #fdf3e1; --p-amber-700: #8a5a00; --p-amber-300: #f2c46b;
   --p-green-50: #e7f5ec; --p-green-700: #1f7a43; --p-green-300: #86d0a1;
@@ -33,17 +35,18 @@
 /* ================================================================ 2. BRAND (never in components)
    One seed → tonal ramp. Placeholder teal; replace with the project's brand. */
 :root {
-  --brand-50: #e6f6f4;
-  --brand-100: #c4ebe6;
-  --brand-200: #8fd8ce;
-  --brand-300: #56c1b3;
-  --brand-400: #2aa697;
-  --brand-500: #138a7c;
-  --brand-600: #0d7065;
-  --brand-700: #0b5850;
-  --brand-800: #0a443e;
-  --brand-900: #08302c;
-  --brand-950: #051f1c;
+  /* hijau daun, seed #1e6b45 = 600 */
+  --brand-50: #eaf4ee;
+  --brand-100: #cde6d6;
+  --brand-200: #9fcfb2;
+  --brand-300: #6bb38a;
+  --brand-400: #3f9668;
+  --brand-500: #2a7f53;
+  --brand-600: #1e6b45;
+  --brand-700: #175537;
+  --brand-800: #12422b;
+  --brand-900: #0c2f1f;
+  --brand-950: #071d13;
 }
 
 /* ================================================================ 3. SEMANTIC (light and dark)
@@ -78,6 +81,10 @@
   --bg-neutral-default: light-dark(var(--p-neutral-200), var(--p-neutral-700));
   --bg-neutral-subtle-pressed: color-mix(in oklab, var(--on-surface-default) 10%, var(--bg-neutral-subtle));
   --bg-selected: light-dark(var(--brand-100), var(--brand-800));
+  /* lime accent: selected chips, highlights. Fill only; text on it is on-accent */
+  --bg-accent-default: light-dark(var(--p-lime-300), var(--p-lime-300));
+  --bg-accent-subtle: light-dark(var(--p-lime-100), color-mix(in oklab, var(--p-lime-300) 20%, var(--p-neutral-900)));
+  --bg-accent-default-pressed: color-mix(in oklab, var(--p-neutral-950) 12%, var(--bg-accent-default));
   --bg-disabled: light-dark(var(--p-neutral-100), var(--p-neutral-800));
   --bg-overlay: color-mix(in oklab, var(--p-neutral-950) 32%, transparent);   /* Material scrim */
 
@@ -97,6 +104,8 @@
   --on-surface-error: light-dark(var(--p-red-600), var(--p-red-300));
   --on-brand-default: light-dark(var(--p-neutral-0), var(--brand-900));
   --on-brand-subtle-default: light-dark(var(--brand-800), var(--brand-100));
+  --on-accent-default: light-dark(var(--p-neutral-900), var(--p-neutral-950));
+  --on-accent-subtle-default: light-dark(var(--brand-800), var(--p-lime-100));
   --on-error-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
   --on-warning-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
   --on-success-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
@@ -135,8 +144,8 @@
   --chip-on: var(--on-surface-default);
   --chip-outline: var(--outline-control);
   --chip-bg-pressed: var(--bg-neutral-subtle-pressed);
-  --chip-bg-selected: var(--bg-brand-subtle);
-  --chip-on-selected: var(--on-brand-subtle-default);
+  --chip-bg-selected: var(--bg-accent-default);
+  --chip-on-selected: var(--on-accent-default);
 
   /* button: Material emphasis (filled, tonal, outlined, text) x tone (brand default, danger).
      Destructive actions take the danger tone: outlined / text for the entry point, filled to confirm */
@@ -216,26 +225,23 @@
   --ease-spring-bouncy: linear(0, 0.044, 0.149, 0.283, 0.425, 0.559, 0.677, 0.777, 0.856, 0.917, 0.962, 0.992, 1.011, 1.022, 1.027, 1.028, 1.027, 1.023, 1.019, 1.015, 1.012, 1.008, 1.006, 1.004, 1);
   --dur-spring-bouncy: 500ms;
 
-  --font-body: var(--v-font-body, "Roboto", system-ui, sans-serif);
+  --font-body: var(--v-font-body, "Plus Jakarta Sans", system-ui, sans-serif);
   --font-heading: var(--v-font-heading, var(--font-body));
 }
 
-/* ================================================================ type: Material 3 as Vuetify ships it
-   Same class names as Vuetify (text-<style>). Line heights are all multiples of 4px. */
-.text-display-large   { font: 400 3.5625rem/1.1228070175 var(--font-heading); letter-spacing: -0.0043859649em; }
-.text-display-medium  { font: 400 2.8125rem/1.1555555556 var(--font-heading); letter-spacing: normal; }
-.text-display-small   { font: 400 2.25rem/1.2222222222 var(--font-heading); letter-spacing: normal; }
-.text-headline-large  { font: 400 2rem/1.25 var(--font-heading); letter-spacing: normal; }
-.text-headline-medium { font: 400 1.75rem/1.2857142857 var(--font-heading); letter-spacing: normal; }
-.text-headline-small  { font: 400 1.5rem/1.3333333333 var(--font-heading); letter-spacing: normal; }
-.text-title-large     { font: 400 1.375rem/1.2727272727 var(--font-heading); letter-spacing: normal; }
-.text-title-medium    { font: 500 1rem/1.5 var(--font-body); letter-spacing: 0.009375em; }
-.text-title-small     { font: 500 0.875rem/1.4285714286 var(--font-body); letter-spacing: 0.0071428571em; }
-.text-body-large      { font: 400 1rem/1.5 var(--font-body); letter-spacing: 0.03125em; }
-.text-body-medium     { font: 400 0.875rem/1.4285714286 var(--font-body); letter-spacing: 0.0178571429em; }
-.text-body-small      { font: 400 0.75rem/1.3333333333 var(--font-body); letter-spacing: 0.0333333333em; }
-.text-label-large     { font: 500 0.875rem/1.4285714286 var(--font-body); letter-spacing: 0.0071428571em; }
-.text-label-medium    { font: 500 0.75rem/1.3333333333 var(--font-body); letter-spacing: 0.0416666667em; }
-.text-label-small     { font: 500 0.6875rem/1.4545454545 var(--font-body); letter-spacing: 0.0454545455em; }
+/* ================================================================ type: Lemari Pop scale (DESIGN.md, final)
+   Plus Jakarta Sans, 400 and 700 only. Line heights are all multiples of 4px. */
+.text-display         { font: 700 2.5rem/3rem var(--font-heading); letter-spacing: -0.02em; }
+.text-headline-large  { font: 700 2rem/2.5rem var(--font-heading); letter-spacing: -0.01em; }
+.text-headline-medium { font: 700 1.75rem/2.25rem var(--font-heading); letter-spacing: -0.01em; }
+.text-headline-small  { font: 700 1.5rem/2rem var(--font-heading); letter-spacing: normal; }
+.text-title-large     { font: 700 1.25rem/1.75rem var(--font-heading); letter-spacing: normal; }
+.text-title-medium    { font: 700 1rem/1.5rem var(--font-body); letter-spacing: normal; }
+.text-title-small     { font: 700 0.875rem/1.25rem var(--font-body); letter-spacing: normal; }
+.text-body-large      { font: 400 1rem/1.5rem var(--font-body); letter-spacing: normal; }
+.text-body-medium     { font: 400 0.875rem/1.25rem var(--font-body); letter-spacing: normal; }
+.text-label-large     { font: 700 0.875rem/1.25rem var(--font-body); letter-spacing: 0.01em; }
+.text-label-medium    { font: 700 0.75rem/1rem var(--font-body); letter-spacing: 0.02em; }
+.text-label-small     { font: 400 0.75rem/1rem var(--font-body); letter-spacing: 0.02em; }
 
 .tabular { font-variant-numeric: tabular-nums; }

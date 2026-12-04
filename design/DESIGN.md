@@ -80,3 +80,9 @@ Ciri khas: chip & sorotan lime, sudut bulat 16, tombol penuh (pill) untuk aksi u
 
 - 2026-12-05 (T00): file Wonder dibuat, default skill dipakai; baris draft menunggu T01/T02.
 - 2026-12-05 (T01): arah A Lemari Pop, Plus Jakarta Sans, skala tipe sendiri (final), stroke ikon 1.75 (draft).
+- 2026-12-05 (T02): palet diisi (`design/tokens.css`, check-tokens lulus 124/124). Token Wonder = nama
+  semantik yang sama, ditulis `group/name` → cssVar `--group-name` (mis. `bg/surface-01` → `var(--bg-surface-01)`).
+  Primitif `p/*` dan `brand/*` hanya untuk alias, tidak dipakai di layar. Tipe di Wonder:
+  `type/<style>-size` + `type/<style>-lh`, `weight/regular|bold`, `font/body`. Canvas mode terang saja.
+  Cara menulis teks di canvas: `text-[length:var(--type-body-large-size)] leading-[var(--type-body-large-lh)] font-[number:var(--weight-regular)]`.
+  Token baru (draft): `bg-accent-default|subtle`, `on-accent-default`, `on-accent-subtle-default` (lime).
