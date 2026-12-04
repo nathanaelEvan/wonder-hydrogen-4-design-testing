@@ -36,3 +36,10 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Whering wardrobe](https://mobbin.com/screens/c53e1545-692b-4996-87da-7ec8ccb483c6) — FAB `+` di kanan bawah di atas navigation bar, badge status di sudut kartu.
 - Mobbin [Doji select top](https://mobbin.com/screens/e5c3c553-3e05-4d8b-8b3a-a2525592157c) — chip filter warna/kategori ringkas.
 - Diambil: grid 3 kolom `KartuBaju` + `SearchField` + chip filter + tombol urutkan "Jarang dipakai" + FAB `+`. Varian B (daftar `ListRow` + `SegmentedButton`) disimpan di [T07-lemari-variant-b.jpg](variants/T07-lemari-variant-b.jpg) dan dihapus dari canvas.
+
+## T08 Tambah baju — 2026-12-05
+- Mobbin [AllTrails camera](https://mobbin.com/screens/7d6479c4-41d8-47fb-b77c-a7cb682e3264) — bingkai sudut di tengah, shutter bulat di bawah, galeri di samping. Diambil: bingkai + shutter + galeri.
+- Mobbin [DoorDash camera](https://mobbin.com/screens/311993cf-2208-48e0-a8ec-04480c4d1d7d) — panel bawah solid di bawah pratinjau. Diambil: panel permukaan terang supaya kontrol tetap terbaca di atas foto apa pun.
+- Mobbin [Rover add pet](https://mobbin.com/screens/f1658e09-6d73-414e-9a06-ea6bee22f5df) — foto di atas, pilihan jenis sebagai tombol besar, field berlabel di bawah. Diambil: foto hasil di atas + pilihan cepat.
+- Mobbin [Thumbtack details](https://mobbin.com/screens/2c289923-bc9d-4bc2-b3e7-229229de7adb) — satu aksi pil penuh di bar bawah. Diambil: bar aksi bawah "Simpan ke lemari".
+- Varian B (tag sebagai List Row yang membuka sheet) disimpan di [T08-cek-detail-varian-B.jpg](variants/T08-cek-detail-varian-B.jpg) dan dihapus; dipilih A (chip langsung, koreksi satu ketukan).
