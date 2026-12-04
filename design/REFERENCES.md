@@ -60,3 +60,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Whering planner](https://mobbin.com/screens/5584ee39-8566-4469-9970-80da382a7dc7) — strip 7 hari dengan sorotan lime pada hari aktif, cuaca di header.
 - Mobbin [Alta calendar](https://mobbin.com/screens/c313869c-75f9-4ffd-ad68-956656460d6a) — slot kosong dengan aksi tambah langsung per hari.
 - Diambil: daftar vertikal 7 `SelHariPlanner` (hari ini disorot, cuaca + acara per hari, tombol `⋮` sebagai alternatif drag untuk pindah hari) + banner peringatan look berulang. Varian B (strip 7 hari + kartu besar) disimpan di [T11-planner-variant-b.jpg](variants/T11-planner-variant-b.jpg) dan dihapus dari canvas.
+
+## T12 Lepas baju — 2026-12-05
+- Mobbin [UNIQLO onboarding](https://mobbin.com/flows/744ab3a0-fb8c-4d6c-83c3-e4389eeb9916) — penanda "1 / 3" + pilihan multi-select + satu tombol lanjut di bawah. Diambil: progres langkah + bar aksi tunggal.
+- Mobbin [Whering basics](https://mobbin.com/flows/bf22cac9-3613-42b7-b361-297eb0e349b3) — grid foto baju dengan centang untuk memilih banyak item. Diambil: grid Kartu Baju + Checkbox.
+- Mobbin [talabat order](https://mobbin.com/screens/06aced2d-ab5a-4169-b943-823630279351) — ringkasan pesanan sebelum konfirmasi, tiap baris bisa diubah. Diambil: ringkasan List Row + "Jadwalkan jemput".
+- Varian B langkah 2 (dua kartu besar Donasi/Daur ulang, mitra di langkah terpisah) disimpan di [T12-lepas-langkah2-varian-B.jpg](variants/T12-lepas-langkah2-varian-B.jpg) dan dihapus; dipilih A (Segmented Button + daftar mitra dalam satu langkah, total 3 langkah + ringkasan).
