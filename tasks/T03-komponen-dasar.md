@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: gemini
 depends: T02, T17
-claimed_at: -
+claimed_at: 2026-12-04T19:51:10Z
 
 # T03 Common components: dasar
 
