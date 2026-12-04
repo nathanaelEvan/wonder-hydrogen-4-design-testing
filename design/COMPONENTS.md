@@ -148,3 +148,9 @@ Setiap baris: alasan dibuat = pola khusus app, tidak ada padanan di UI library.
 ### SkeletonKartuBaju
 - Wonder: `SkeletonKartuBaju` · Use for: loading grid Lemari, bentuk sama KartuBaju · Colour: bg-surface-02 · Added: 2026-12-05
 
+### TombolShutter
+- Wonder: `01 Components` (main `fan`, x=1400 y=0)
+- Use for: ambil foto di layar kamera Tambah baju (T08)
+- Sizes: 72x72 (target), inti 56; tanpa properti
+- Colour tokens: --bg-brand-default (cincin + inti), --bg-surface-01 (celah)
+- Added: 2026-12-05 (claude, T08), reason: Button pil tidak cocok untuk shutter kamera bulat 72px.
