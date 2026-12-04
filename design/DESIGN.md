@@ -14,23 +14,50 @@ Repo ini hanya desain (tidak ada kode app). Canvas = tempat desain; repo = sumbe
 
 | Decision | Value | Status |
 |---|---|---|
-| Type scale | (T01) | draft |
-| Font | (T01) | draft |
+| Type scale | Skala sendiri "Lemari Pop" (lihat tabel Type scale di bawah) | final |
+| Font | Plus Jakarta Sans (Google Fonts), weight 400 dan 700 saja | final |
 | Chrome style | Material | draft |
 | Screen safe area | 16px | final |
 | Grid | 4px | final |
 | Touch target | ≥ 48px, hit area dianotasi di canvas bila visual < 48px | final |
-| Brand seed | (T01) | draft |
-| Brand tone | (T01), untuk Gen Z & mahasiswa 18–27 | draft |
-| Shape | rounded: 8 / 12 / 16 / 28 / full | draft |
+| Brand seed | hijau daun `#1E6B45`; aksen lime `#C8F169` (hanya isi terpilih/sorotan, tidak pernah teks) | draft |
+| Brand tone | playful (dalam batas skill), untuk Gen Z & mahasiswa 18–27 | draft |
+| Shape | rounded: 8 (chip) / 12 (field) / 16 (kartu, FAB) / 28 (sheet) / full (tombol, avatar) | draft |
 | Modes | light dan dark (system); canvas hanya light | draft |
 | Desktop frame device / artboard | 412×915 (Android, Material); tanpa status bar, pita kosong 40px di atas bila perlu | final |
 | Language and locale | Indonesian, id-ID (Rp 12.400, 1,5 kg) | draft |
 | Copy register | casual, "kamu" | draft |
 | Text selection | off everywhere; fields only | draft |
-| Icons | Kubai Icons linear (T17), stroke width di T01 | draft |
+| Icons | Kubai Icons linear, 24 grid, stroke 1.75; `outline` normal, `fill` untuk tab aktif | draft |
 | Stack | belum ada kode (desain saja); target nanti PWA web | draft |
 | Browser target | evergreen, Baseline newly available; Limited availability keeps its fallback | draft |
+
+## Type scale (final, T01)
+
+Satu skala, Plus Jakarta Sans, 2 weight (400 Regular, 700 Bold). Semua line-height kelipatan 4px;
+body ≥ 14px. Maks. 4 gaya konten + 1 hero per layar.
+
+| Style | Size / line-height | Weight | Tracking | Pakai untuk |
+|---|---|---|---|---|
+| display | 40 / 48 | 700 | -0.02em | hero angka dampak, judul onboarding (maks. 1 per layar) |
+| headline-large | 32 / 40 | 700 | -0.01em | judul layar besar (app bar besar) |
+| headline-medium | 28 / 36 | 700 | -0.01em | judul layar |
+| headline-small | 24 / 32 | 700 | 0 | judul seksi besar, judul sheet |
+| title-large | 20 / 28 | 700 | 0 | judul app bar kecil |
+| title-medium | 16 / 24 | 700 | 0 | judul kartu, judul seksi |
+| title-small | 14 / 20 | 700 | 0 | judul kecil di kartu padat |
+| body-large | 16 / 24 | 400 | 0 | isi utama, judul baris |
+| body-medium | 14 / 20 | 400 | 0 | teks sekunder |
+| label-large | 14 / 20 | 700 | 0.01em | tombol, chip |
+| label-medium | 12 / 16 | 700 | 0.02em | label navigasi, badge |
+| label-small | 12 / 16 | 400 | 0.02em | meta (waktu, hitungan) — bukan teks isi |
+
+Arah visual (draft, T01): **A · Lemari Pop** dipilih dari tiga moodboard di `00 Foundation`
+(A Lemari Pop, B Editorial Tenang, C Thrift Grafis). A paling pas untuk Gen Z yang mau tampil beda
+tapi tetap sadar lingkungan: hijau daun memberi rasa "hijau" tanpa jadi kaku, lime memberi energi
+playful, dan Plus Jakarta Sans (dirancang di Indonesia) kuat untuk angka dan teks Indonesia. B terlalu
+tenang/mewah untuk mahasiswa; C terlalu ramai untuk layar padat seperti lemari dan planner.
+Ciri khas: chip & sorotan lime, sudut bulat 16, tombol penuh (pill) untuk aksi utama.
 
 ## Tokens
 
@@ -44,7 +71,7 @@ Repo ini hanya desain (tidak ada kode app). Canvas = tempat desain; repo = sumbe
   | Card title | title-medium |
   | Row title, body | body-large |
   | Secondary text | body-medium |
-  | Meta | body-small |
+  | Meta | label-small |
   | Buttons, chips | label-large |
   | Navigation labels | label-medium |
 - A change to these lines is a decision: update the table above in the same change.
@@ -52,3 +79,4 @@ Repo ini hanya desain (tidak ada kode app). Canvas = tempat desain; repo = sumbe
 ## Notes
 
 - 2026-12-05 (T00): file Wonder dibuat, default skill dipakai; baris draft menunggu T01/T02.
+- 2026-12-05 (T01): arah A Lemari Pop, Plus Jakarta Sans, skala tipe sendiri (final), stroke ikon 1.75 (draft).

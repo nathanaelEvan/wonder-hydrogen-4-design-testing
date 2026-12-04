@@ -1,4 +1,4 @@
-status: claimed
+status: done
 owner: claude
 depends: T00
 claimed_at: 2026-12-04T19:41:10Z
@@ -12,4 +12,7 @@ only: claude
 - Ikon: Kubai Icons gaya linear (lihat T17); tentukan lebar garisnya agar cocok dengan font. Buat 2–3 moodboard/varian arah di `00 Foundation`, pilih satu, alasan 2–3 kalimat. Catat sebagai draft di DESIGN.md.
 
 ## Hasil
--
+- Halaman `00 Foundation`: 3 moodboard (A Lemari Pop ✔, B Editorial Tenang, C Thrift Grafis).
+- Font Plus Jakarta Sans 400/700; skala tipe sendiri (display…label-small) **final** di DESIGN.md.
+- Draft: brand hijau daun `#1E6B45` + lime `#C8F169`, nada playful, stroke ikon Kubai 1.75.
+- Referensi Mobbin dicatat di REFERENCES.md (lemari, outfit builder, timeline, planner, dampak).
