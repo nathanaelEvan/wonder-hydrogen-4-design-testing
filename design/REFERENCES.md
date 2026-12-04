@@ -49,3 +49,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [UNIQLO item detail](https://mobbin.com/screens/d71259b2-3093-4343-a929-0f7a3815575c) — baris info ringkas + tombol aksi utama pil penuh di bawah.
 - Mobbin [Alta stats](https://mobbin.com/screens/59eb5789-875c-4b71-979d-3639ae5884cc) — hitungan pakai item ditampilkan jelas.
 - Diambil: foto item berbingkai + chip tag + daftar fakta 2 baris ("Dipakai", "Terakhir dipakai") + seksi "Dipakai di 2 look" (`KartuLook`) + bar aksi bawah ("Lepas baju" outlined + "Padu padankan" filled). Varian B (foto full-bleed + kartu stat 2 kolom) disimpan di [T09-detail-variant-b.jpg](variants/T09-detail-variant-b.jpg) dan dihapus dari canvas.
+
+## T10 Padu padan — 2026-12-05
+- Mobbin [Doji Create Look](https://mobbin.com/screens/99f86f35-6924-4bde-a89f-ef1d546124f3) — slot per kategori + "Style me" + aksi utama di bawah. Diambil: slot berlabel + bar dua aksi (acak / simpan).
+- Mobbin [Alta home suggestions](https://mobbin.com/flows/94028e58-f02b-46be-a0a6-7acdb39ebd9c) — look 4 item ditata sebagai satu komposisi. Diambil: kanvas 2x2 supaya look terbaca utuh.
+- Mobbin [Whering style flow](https://mobbin.com/flows/bf22cac9-3613-42b7-b361-297eb0e349b3) — pilih item dari grid foto potong. Diambil: sheet "Ganti bawahan" berisi Kartu Baju, yang jarang dipakai di depan.
+- Varian B (baris horizontal per kategori) disimpan di [T10-padu-padan-varian-B.jpg](variants/T10-padu-padan-varian-B.jpg) dan dihapus; dipilih A (kanvas 2x2 dengan kunci per slot).
