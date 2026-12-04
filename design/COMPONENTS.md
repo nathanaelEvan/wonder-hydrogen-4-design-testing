@@ -51,6 +51,7 @@ Format per entry: File · Use for · Not for · Variants · Sizes · States · C
 - Wonder: `Checkbox` · Use for: pilih banyak item (mis. lepas baju)
 - Sizes: box 20×20 dalam area sentuh 48×48, radius 8 (`--radius-s`)
 - Colour: bg-brand-default, on-brand-default · Added: 2026-12-05 (T03), reason: kontrol multi-pilih standar
+- Variants: `tercentang` default (centang) | `tidak` (kotak garis outline-control di bg-surface-01) · Added: 2026-12-05 (T16, claude), reason: layar pilih baju butuh state belum dipilih
 
 ## Containers
 
@@ -77,6 +78,7 @@ Format per entry: File · Use for · Not for · Variants · Sizes · States · C
 - Wonder: `NavigationBar` · Use for: navigasi 4 tab utama (Beranda, Lemari, Planner, Dampak)
 - Sizes: 412×80 (`--space-20`), target tab ≥ 48, pil aktif 64×32
 - Colour: bg-surface-01, outline-surface-01, bg-accent-default + on-accent-default (ikon fill aktif) · Added: 2026-12-05 (T03), reason: bilah navigasi utama 4 tab
+- Variants: `aktif` default (Beranda) | `lemari` | `planner` | `dampak` · Added: 2026-12-05 (T16, claude), reason: tiap tab harus menyorot tab-nya sendiri; ikon tab non-Beranda tetap outline (varian hanya gaya)
 
 ## Feedback
 
