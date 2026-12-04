@@ -66,3 +66,8 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Whering basics](https://mobbin.com/flows/bf22cac9-3613-42b7-b361-297eb0e349b3) — grid foto baju dengan centang untuk memilih banyak item. Diambil: grid Kartu Baju + Checkbox.
 - Mobbin [talabat order](https://mobbin.com/screens/06aced2d-ab5a-4169-b943-823630279351) — ringkasan pesanan sebelum konfirmasi, tiap baris bisa diubah. Diambil: ringkasan List Row + "Jadwalkan jemput".
 - Varian B langkah 2 (dua kartu besar Donasi/Daur ulang, mitra di langkah terpisah) disimpan di [T12-lepas-langkah2-varian-B.jpg](variants/T12-lepas-langkah2-varian-B.jpg) dan dihapus; dipilih A (Segmented Button + daftar mitra dalam satu langkah, total 3 langkah + ringkasan).
+
+## T13 Lacak donasi — 2026-12-05
+- Mobbin [Woolworths order tracking](https://mobbin.com/screens/8c877296-bfcd-48a8-bd91-61485c1e2b1b) — timeline vertikal dengan titik hijau centang untuk selesai, titik aktif menonjol, dan langkah menunggu pudar.
+- Mobbin [talabat tracking](https://mobbin.com/screens/06aced2d-ab5a-4169-b943-823630279351) — ringkasan status + waktu di samping setiap langkah.
+- Diambil: banner ringkasan dampak (`1,4 kg tekstil terselamatkan`) + `KartuPesanPenerima` di atas timeline + 4 `LangkahTimeline` (`Dijemput` → `Disortir` → `Sampai` → `Dipakai`). Varian B (stepper horizontal + 2 `StatTileDampak`) disimpan di [T13-lacak-variant-b.jpg](variants/T13-lacak-variant-b.jpg) dan dihapus dari canvas.
