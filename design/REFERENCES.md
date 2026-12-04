@@ -71,3 +71,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Woolworths order tracking](https://mobbin.com/screens/8c877296-bfcd-48a8-bd91-61485c1e2b1b) — timeline vertikal dengan titik hijau centang untuk selesai, titik aktif menonjol, dan langkah menunggu pudar.
 - Mobbin [talabat tracking](https://mobbin.com/screens/06aced2d-ab5a-4169-b943-823630279351) — ringkasan status + waktu di samping setiap langkah.
 - Diambil: banner ringkasan dampak (`1,4 kg tekstil terselamatkan`) + `KartuPesanPenerima` di atas timeline + 4 `LangkahTimeline` (`Dijemput` → `Disortir` → `Sampai` → `Dipakai`). Varian B (stepper horizontal + 2 `StatTileDampak`) disimpan di [T13-lacak-variant-b.jpg](variants/T13-lacak-variant-b.jpg) dan dihapus dari canvas.
+
+## T14 Dampak — 2026-12-05
+- Mobbin [stoic stats](https://mobbin.com/screens/58dbf7e5-70a4-4b72-94eb-b5e93b1772ab) — angka besar + label pendek per tile. Diambil: StatTileDampak 3 kolom.
+- Mobbin [Lemonade Giveback](https://mobbin.com/screens/d33811b7-2490-4511-9c39-e53d655539fd) — donasi dibingkai sebagai cerita dengan angka utama. Diambil: kartu hero hijau tua dengan angka kg lime.
+- Mobbin [Alta home](https://mobbin.com/flows/94028e58-f02b-46be-a0a6-7acdb39ebd9c) — profil ringkas (sapaan + status lemari) di kepala. Diambil: baris profil inisial + jumlah baju.
+- Varian B (angka hero di kanvas tanpa kartu, stat sebagai daftar) disimpan di [T14-dampak-varian-B.jpg](variants/T14-dampak-varian-B.jpg) dan dihapus; dipilih A (hero berkartu sebagai momen reward, stat berbeda bentuk dari riwayat).
