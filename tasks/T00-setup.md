@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: -
-claimed_at: -
+claimed_at: 2026-12-04T19:40:20Z
 only: claude
 
 # T00 Setup desain & file Wonder
