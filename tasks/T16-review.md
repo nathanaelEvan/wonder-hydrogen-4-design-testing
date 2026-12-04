@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: T15
-claimed_at: -
+claimed_at: 2026-12-04T20:20:07Z
 
 # T16 Review konsistensi
 
