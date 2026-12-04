@@ -7,15 +7,88 @@ Format per entry: File · Use for · Not for · Variants · Sizes · States · C
 
 ## Actions
 
+### Button
+- Wonder: `Button` · Use for: aksi utama (filled) dan sekunder (tonal, outlined, text) × brand/neutral/danger
+- Props: label, icon, hasIcon (visibility) · Variants (emphasis): Filled, Tonal, Outlined, Text, NeutralTonal, DangerFilled, DangerOutlined, DangerText
+- Sizes: min-h 48 (`--target`), radius full (`--radius-full`), padding 12×24 (text: 12×16)
+- Colour: bg-brand-default / bg-brand-subtle / bg-neutral-subtle / bg-error-default, on-brand-default / on-brand-subtle-default / on-surface-default / on-error-default / on-surface-error
+- Added: 2026-12-05 (T03), reason: komponen tombol dasar standar Material dengan token Lemari Pop
+
+### IconButton
+- Wonder: `IconButton` · Use for: tombol ikon ringkas di app bar, kartu, atau kontrol
+- Props: icon · Sizes: 48×48 (`--target`), radius full
+- Colour: bg-neutral-subtle, icon-surface-default · Added: 2026-12-05 (T03), reason: target sentuh 48×48 konsisten untuk ikon aksi
+
+### SegmentedButton
+- Wonder: `SegmentedButton` · Use for: pemilih 2 opsi setara (mis. Donasi / Daur ulang)
+- Sizes: h 48 (`--target`), radius full, padding 4 (`--space-1`)
+- Colour: bg-neutral-subtle, outline-neutral, bg-accent-default + on-accent-default (aktif) · Added: 2026-12-05 (T03), reason: kontrol segmen Material
+
 ## Inputs
+
+### Chip
+- Wonder: `Chip` · Use for: filter kategori/warna dan input tag
+- Props: label, icon, hasIcon (visibility) · Variants (state2): Unselected, Selected
+- Sizes: visual h 32 (area sentuh 48 dianotasi), radius 8 (`--radius-s`)
+- Colour: bg-neutral-subtle + outline-control (unselected), bg-accent-default + on-accent-default (selected) · Added: 2026-12-05 (T03), reason: chip filter/input dengan sorotan lime saat aktif
+
+### TextField
+- Wonder: `TextField` · Use for: input teks satu baris dengan label dan teks bantu/error
+- Props: label, value, helper · Sizes: min-h 56, radius 12 (`--radius-m`)
+- Colour: bg-surface-01, outline-control, on-surface-default / -muted / -subtle · Added: 2026-12-05 (T03), reason: field form standar
+
+### SearchField
+- Wonder: `SearchField` · Use for: pencarian item lemari
+- Props: placeholder · Sizes: min-h 48 (`--target`), radius full
+- Colour: bg-surface-02, on-surface-subtle, icon-surface-muted · Added: 2026-12-05 (T03), reason: bilah cari lemari
+
+### Switch
+- Wonder: `Switch` · Use for: sakelar on/off di pengaturan atau filter
+- Sizes: track 52×32 dalam area sentuh 48 tinggi, thumb 24, radius full
+- Colour: bg-brand-default, on-brand-default · Added: 2026-12-05 (T03), reason: kontrol toggle standar
+
+### Checkbox
+- Wonder: `Checkbox` · Use for: pilih banyak item (mis. lepas baju)
+- Sizes: box 20×20 dalam area sentuh 48×48, radius 8 (`--radius-s`)
+- Colour: bg-brand-default, on-brand-default · Added: 2026-12-05 (T03), reason: kontrol multi-pilih standar
 
 ## Containers
 
+### BottomSheet
+- Wonder: `BottomSheet` · Use for: pilih item per slot, filter lanjutan, konfirmasi cepat
+- Props: title, bodyText · Sizes: lebar 412, min-h 240, radius-t 28 (`--radius-sheet`)
+- Ada tombol tutup 48×48 di header sebagai alternatif gesture geser · Colour: bg-surface-01, outline-neutral · Added: 2026-12-05 (T03), reason: sheet modal standar Material
+
 ## Lists
+
+### ListRow
+- Wonder: `ListRow` · Use for: baris daftar 1–2 baris dengan ikon depan dan chevron kanan
+- Props: title, subtitle, icon · Sizes: min-h 72, radius 16 (`--radius-l`)
+- Colour: bg-surface-01, bg-brand-subtle, icon-action-on-surface, on-surface-default / -muted · Added: 2026-12-05 (T03), reason: baris daftar umum
 
 ## Navigation
 
+### TopAppBar
+- Wonder: `TopAppBar` · Use for: bilah atas layar dorong (kembali + judul + aksi opsional)
+- Props: title, showBack, showTrailing, trailingIcon · Sizes: 412×64 (`--space-16`), tombol 48×48
+- Colour: bg-canvas, on-surface-default, icon-surface-default · Added: 2026-12-05 (T03), reason: app bar konsisten di semua layar
+
+### NavigationBar
+- Wonder: `NavigationBar` · Use for: navigasi 4 tab utama (Beranda, Lemari, Planner, Dampak)
+- Sizes: 412×80 (`--space-20`), target tab ≥ 48, pil aktif 64×32
+- Colour: bg-surface-01, outline-surface-01, bg-accent-default + on-accent-default (ikon fill aktif) · Added: 2026-12-05 (T03), reason: bilah navigasi utama 4 tab
+
 ## Feedback
+
+### Snackbar
+- Wonder: `Snackbar` · Use for: umpan balik singkat + aksi "Urungkan"
+- Props: message, actionLabel, hasAction · Sizes: 380×48, radius 12 (`--radius-m`)
+- Colour: on-surface-default (latar gelap), bg-surface-01 (teks), bg-accent-default (aksi) · Added: 2026-12-05 (T03), reason: umpan balik non-blokir dengan undo
+
+### Dialog
+- Wonder: `Dialog` · Use for: konfirmasi destruktif (judul menyebut objek + tombol danger filled + Batal text)
+- Props: title, body, cancelLabel, confirmLabel · Sizes: 328 lebar, padding 24, radius 16 (`--radius-l`)
+- Colour: bg-surface-01, on-surface-default / -muted, bg-error-default + on-error-default · Added: 2026-12-05 (T03), reason: dialog konfirmasi standar
 
 ## Data display
 
