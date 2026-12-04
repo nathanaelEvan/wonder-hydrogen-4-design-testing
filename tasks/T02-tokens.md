@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: T01
-claimed_at: -
+claimed_at: 2026-12-04T19:43:17Z
 only: claude
 
 # T02 Design tokens
