@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: T00
-claimed_at: -
+claimed_at: 2026-12-04T19:41:10Z
 only: claude
 
 # T01 Riset referensi & arah visual
