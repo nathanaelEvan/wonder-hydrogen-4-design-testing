@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: T02
-claimed_at: -
+claimed_at: 2026-12-04T19:45:00Z
 
 # T04 Common components: khusus app
 
