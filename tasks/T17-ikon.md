@@ -1,7 +1,7 @@
-status: todo
-owner: -
+status: claimed
+owner: claude
 depends: T01
-claimed_at: -
+claimed_at: 2026-12-04T19:45:28Z
 
 # T17 Set ikon (Kubai Icons)
 
