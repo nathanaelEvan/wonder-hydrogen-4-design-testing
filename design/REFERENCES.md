@@ -17,3 +17,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Ladder this week](https://mobbin.com/screens/2ee4fa31-6bbb-427a-b282-6c333a83236b) — kolom hari kiri + kartu sesi dengan foto kecil. Diambil untuk Planner. Ditinggal: tema gelap.
 - Mobbin [stoic stats](https://mobbin.com/screens/58dbf7e5-70a4-4b72-94eb-b5e93b1772ab), [Lemonade Giveback](https://mobbin.com/screens/d33811b7-2490-4511-9c39-e53d655539fd) — stat tile angka besar + label; donasi dibingkai sebagai cerita. Diambil untuk Dampak.
 - Moodboard: A Lemari Pop (dipilih), B Editorial Tenang, C Thrift Grafis — tetap di `00 Foundation` sebagai catatan arah.
+
+## T05 Onboarding — 2026-12-05
+- Mobbin [Doji onboarding](https://mobbin.com/screens/fd375ee3-2e77-45b0-bc97-1a4ed0213465) — visual besar di tengah, indikator 3 langkah, judul 2 baris, tombol pil tunggal di bawah.
+- Mobbin [Alta onboarding](https://mobbin.com/screens/9a9acf15-91a0-4491-9851-f4f29c7267ea) — kartu pratinjau produk di tengah, aksi utama + sekunder di bawah.
+- Mobbin [pliability camera permission](https://mobbin.com/screens/86cca8f3-75bd-4a2e-af1d-099c48dda270) — alasan izin 1 baris + pratinjau manfaat sebelum prompt sistem.
+- Diambil: kartu pratinjau fitur nyata + indikator 3 titik + opsi "Nanti saja, pakai galeri" untuk izin kamera. Varian B (judul display rata kiri atas) disimpan di [T05-onboarding-variant-b.jpg](variants/T05-onboarding-variant-b.jpg) dan dihapus dari canvas.
