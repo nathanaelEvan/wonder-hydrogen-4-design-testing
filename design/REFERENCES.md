@@ -23,3 +23,10 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Alta onboarding](https://mobbin.com/screens/9a9acf15-91a0-4491-9851-f4f29c7267ea) — kartu pratinjau produk di tengah, aksi utama + sekunder di bawah.
 - Mobbin [pliability camera permission](https://mobbin.com/screens/86cca8f3-75bd-4a2e-af1d-099c48dda270) — alasan izin 1 baris + pratinjau manfaat sebelum prompt sistem.
 - Diambil: kartu pratinjau fitur nyata + indikator 3 titik + opsi "Nanti saja, pakai galeri" untuk izin kamera. Varian B (judul display rata kiri atas) disimpan di [T05-onboarding-variant-b.jpg](variants/T05-onboarding-variant-b.jpg) dan dihapus dari canvas.
+
+## T06 Beranda — 2026-12-05
+- Mobbin [Alta home](https://mobbin.com/flows/94028e58-f02b-46be-a0a6-7acdb39ebd9c) — sapaan + cuaca di kepala, "Today's suggestions" sebagai fokus, kartu progres "lengkapi lemari". Diambil: look hari ini sebagai fokus + cuaca di dekatnya.
+- Mobbin [stoic home](https://mobbin.com/screens/d9d4263b-7fd0-4150-addc-31a25d1b369d) — strip 7 hari di atas, hari ini disorot. Diambil: strip minggu yang menyambung ke Planner.
+- Mobbin [AllTrails weather](https://mobbin.com/screens/2c760f30-efd0-4ba8-b0fd-7cb570024575) — cuaca ringkas ikon + suhu + kondisi. Diambil: pil cuaca (Kartu Cuaca) di samping look.
+- Mobbin [ASOS empty](https://mobbin.com/screens/13dba446-bd8c-4b49-b2e5-73dd2aa903b8) — keadaan kosong dengan satu ikon gantungan + satu aksi. Diambil untuk state lemari baru.
+- Varian A (kartu look penuh lebar tanpa strip minggu) disimpan di [T06-beranda-varian-A.jpg](variants/T06-beranda-varian-A.jpg) dan dihapus dari canvas; dipilih B (strip minggu + kartu look dengan info di samping).
