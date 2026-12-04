@@ -55,3 +55,8 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Alta home suggestions](https://mobbin.com/flows/94028e58-f02b-46be-a0a6-7acdb39ebd9c) — look 4 item ditata sebagai satu komposisi. Diambil: kanvas 2x2 supaya look terbaca utuh.
 - Mobbin [Whering style flow](https://mobbin.com/flows/bf22cac9-3613-42b7-b361-297eb0e349b3) — pilih item dari grid foto potong. Diambil: sheet "Ganti bawahan" berisi Kartu Baju, yang jarang dipakai di depan.
 - Varian B (baris horizontal per kategori) disimpan di [T10-padu-padan-varian-B.jpg](variants/T10-padu-padan-varian-B.jpg) dan dihapus; dipilih A (kanvas 2x2 dengan kunci per slot).
+
+## T11 Planner — 2026-12-05
+- Mobbin [Whering planner](https://mobbin.com/screens/5584ee39-8566-4469-9970-80da382a7dc7) — strip 7 hari dengan sorotan lime pada hari aktif, cuaca di header.
+- Mobbin [Alta calendar](https://mobbin.com/screens/c313869c-75f9-4ffd-ad68-956656460d6a) — slot kosong dengan aksi tambah langsung per hari.
+- Diambil: daftar vertikal 7 `SelHariPlanner` (hari ini disorot, cuaca + acara per hari, tombol `⋮` sebagai alternatif drag untuk pindah hari) + banner peringatan look berulang. Varian B (strip 7 hari + kartu besar) disimpan di [T11-planner-variant-b.jpg](variants/T11-planner-variant-b.jpg) dan dihapus dari canvas.
