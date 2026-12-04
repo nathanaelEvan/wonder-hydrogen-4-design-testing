@@ -43,3 +43,9 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Rover add pet](https://mobbin.com/screens/f1658e09-6d73-414e-9a06-ea6bee22f5df) — foto di atas, pilihan jenis sebagai tombol besar, field berlabel di bawah. Diambil: foto hasil di atas + pilihan cepat.
 - Mobbin [Thumbtack details](https://mobbin.com/screens/2c289923-bc9d-4bc2-b3e7-229229de7adb) — satu aksi pil penuh di bar bawah. Diambil: bar aksi bawah "Simpan ke lemari".
 - Varian B (tag sebagai List Row yang membuka sheet) disimpan di [T08-cek-detail-varian-B.jpg](variants/T08-cek-detail-varian-B.jpg) dan dihapus; dipilih A (chip langsung, koreksi satu ketukan).
+
+## T09 Detail baju — 2026-12-05
+- Mobbin [lululemon product detail](https://mobbin.com/screens/82316d0a-c103-4eb0-a7a9-2be6145c0da8) — foto besar di atas, judul produk, tag warna, aksi bawah tersemat.
+- Mobbin [UNIQLO item detail](https://mobbin.com/screens/d71259b2-3093-4343-a929-0f7a3815575c) — baris info ringkas + tombol aksi utama pil penuh di bawah.
+- Mobbin [Alta stats](https://mobbin.com/screens/59eb5789-875c-4b71-979d-3639ae5884cc) — hitungan pakai item ditampilkan jelas.
+- Diambil: foto item berbingkai + chip tag + daftar fakta 2 baris ("Dipakai", "Terakhir dipakai") + seksi "Dipakai di 2 look" (`KartuLook`) + bar aksi bawah ("Lepas baju" outlined + "Padu padankan" filled). Varian B (foto full-bleed + kartu stat 2 kolom) disimpan di [T09-detail-variant-b.jpg](variants/T09-detail-variant-b.jpg) dan dihapus dari canvas.
