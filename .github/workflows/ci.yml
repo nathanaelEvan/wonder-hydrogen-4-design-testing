@@ -1,6 +1,8 @@
 name: CI/CD
 
-# Checks every push and pull request; deploys the prototype to Cloudflare Workers from main.
+# Checks every push and pull request. Deploys the prototype to Cloudflare Workers only from the
+# `release` branch: release = fast-forward `release` to a checked commit of main
+# (git push origin main:release).
 # Secrets (repository settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN   token with the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
@@ -8,7 +10,7 @@ name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [main, release]
   pull_request:
   workflow_dispatch:
 
@@ -46,6 +48,11 @@ jobs:
           # one retry: a render caught mid screen-enter animation can misreport positions once
           bash scripts/check-design.sh --full || bash scripts/check-design.sh --full
 
+      - name: Behaviour checks (FAB, nav timing, pull to refresh, week pager, sheet, skeleton)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          node scripts/behavior.mjs
+
       - name: Upload design check report
         if: always()
         uses: actions/upload-artifact@v4
@@ -57,7 +64,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
