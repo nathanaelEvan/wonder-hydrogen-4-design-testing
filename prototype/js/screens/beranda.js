@@ -38,6 +38,89 @@ function getFormattedToday() {
   }
 }
 
+// The week pager: the planner's week (7–13 Des) with the week before and two after, one page each.
+// Swipe (scroll-snap) or the ‹ › buttons move a whole week; only the planner's week opens a day.
+const DAY_LETTERS = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
+const DAY_NAMES = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+const WEEK_ONE = new Date(2026, 11, 7); // Senin, 7 Des 2026: the planner's week
+const CURRENT_WEEK = 1;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const WEEKS = [-1, 0, 1, 2].map((offset) => {
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(WEEK_ONE);
+    d.setDate(d.getDate() + offset * 7 + i);
+    return d;
+  });
+  const first = days[0];
+  const last = days[6];
+  const range =
+    first.getMonth() === last.getMonth()
+      ? `${first.getDate()} – ${last.getDate()} ${MONTHS[last.getMonth()]}`
+      : `${first.getDate()} ${MONTHS[first.getMonth()]} – ${last.getDate()} ${MONTHS[last.getMonth()]}`;
+  const label = offset === 0 ? `Minggu ini · ${range}` : offset === -1 ? `Minggu lalu · ${range}` : range;
+  return { days, label };
+});
+
+function renderOtherWeek(week, w) {
+  return `
+    <div class="week-strip week-page week-page--other" data-week="${w}" role="group" aria-label="${escapeHtml(week.label)}">
+      ${week.days
+        .map(
+          (d, i) => `
+            <div class="week-strip-day" aria-label="${DAY_NAMES[i]} ${d.getDate()} ${MONTHS[d.getMonth()]}">
+              <span class="text-label-small" aria-hidden="true">${DAY_LETTERS[i]}</span>
+              <span class="text-title-medium tabular" aria-hidden="true">${d.getDate()}</span>
+            </div>`
+        )
+        .join('')}
+    </div>`;
+}
+
+// Opens on the planner's week; keeps the label in step with the page in view; ‹ › page by a week.
+export function bindBerandaEvents(root) {
+  const pager = root.querySelector('[data-week-pager]');
+  const label = root.querySelector('#week-pager-label');
+  if (!pager || !label) return;
+  const pageAt = (i) => pager.querySelector(`[data-week="${i}"]`);
+  const currentIndex = () => {
+    let best = 0;
+    let bestDist = Infinity;
+    for (const page of pager.children) {
+      const dist = Math.abs(page.offsetLeft - pager.offsetLeft - pager.scrollLeft);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = Number(page.dataset.week);
+      }
+    }
+    return best;
+  };
+  const sync = () => {
+    const i = currentIndex();
+    if (label.textContent !== WEEKS[i].label) label.textContent = WEEKS[i].label;
+    root.querySelector('[data-week-step="-1"]').disabled = i === 0;
+    root.querySelector('[data-week-step="1"]').disabled = i === WEEKS.length - 1;
+  };
+  if (!pager.dataset.bound) {
+    pager.dataset.bound = '1';
+    const start = pageAt(CURRENT_WEEK);
+    if (start) pager.scrollLeft = start.offsetLeft - pager.offsetLeft;
+    let t = 0;
+    pager.addEventListener('scroll', () => {
+      cancelAnimationFrame(t);
+      t = requestAnimationFrame(sync);
+    }, { passive: true });
+    for (const btn of root.querySelectorAll('[data-week-step]')) {
+      btn.addEventListener('click', () => {
+        const target = pageAt(Math.min(WEEKS.length - 1, Math.max(0, currentIndex() + Number(btn.dataset.weekStep))));
+        if (!target) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        pager.scrollTo({ left: target.offsetLeft - pager.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  }
+  sync();
+}
+
 export function renderBeranda() {
   const state = getState();
   const firstName = state.userName.split(' ')[0] || 'Kamu';
@@ -46,7 +129,7 @@ export function renderBeranda() {
   const rarelyUsed = getRarelyUsedItems();
   const isAlreadyWorn = todayLook && state.wornTodayLookId === todayLook.id;
 
-  const stripHtml = state.planner
+  const currentWeekHtml = state.planner
     .map((day, idx) => {
       const isToday = idx === state.todayDayIndex;
       const letter = day.dayShort.slice(0, 1);
@@ -145,9 +228,26 @@ export function renderBeranda() {
           </button>
         </header>
 
-        <div class="week-strip" role="region" aria-label="Jadwal minggu ini">
-          ${stripHtml}
-        </div>
+        <section class="week-pager-wrap" aria-label="Kalender mingguan">
+          <div class="week-pager-head">
+            <span class="text-label-large tabular" id="week-pager-label" aria-live="polite">${escapeHtml(WEEKS[CURRENT_WEEK].label)}</span>
+            <div class="flex-row">
+              <button type="button" class="icon-btn week-pager-prev" data-week-step="-1" aria-label="Minggu sebelumnya">
+                ${iconSvg('outline/chevron-right', 20)}
+              </button>
+              <button type="button" class="icon-btn" data-week-step="1" aria-label="Minggu berikutnya">
+                ${iconSvg('outline/chevron-right', 20)}
+              </button>
+            </div>
+          </div>
+          <div class="week-pager" data-week-pager>
+            ${WEEKS.map((week, w) =>
+              w === CURRENT_WEEK
+                ? `<div class="week-strip week-page" data-week="${w}" role="group" aria-label="${escapeHtml(week.label)}">${currentWeekHtml}</div>`
+                : renderOtherWeek(week, w)
+            ).join('')}
+          </div>
+        </section>
 
         ${mainHeroHtml}
 

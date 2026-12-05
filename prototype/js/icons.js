@@ -50,6 +50,8 @@ export function attachKubaiMotions(root = document) {
         }
       });
       triggerEl.addEventListener('click', () => {
+        // a navigation tab plays its icon when the sliding pill arrives (updateNavigationBar), not on the press
+        if (triggerEl.matches('.nav-tab')) return;
         for (const c of triggerEl._kubaiCtrls) {
           c.hover(true);
           c.hover(false);

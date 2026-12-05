@@ -48,18 +48,47 @@ const NAV_TABS = [
   { id: 'dampak', label: 'Dampak', outline: 'outline/leaf', fill: 'fill/leaf' },
 ];
 
-// Switch the selected tab without replacing the bar, so the pill's state change animates.
-export function updateNavigationBar(navEl, activeTab) {
+// When the sliding pill (--dur-spring, see .bottom-nav::before) is close enough to its new tab for the
+// icon to light up: the new tab's fill icon, colour and icon motion wait for it instead of leading it.
+function navPillArrivalMs() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--dur-spring').trim();
+  const ms = raw.endsWith('ms') ? parseFloat(raw) : parseFloat(raw) * 1000;
+  return Number.isFinite(ms) ? Math.round(ms * 0.6) : 200;
+}
+
+// Switch the selected tab without replacing the bar, so the pill slides. The tab left behind goes
+// back to its outline icon at once; the new tab gets its fill icon when the pill arrives, then
+// onArrive runs (the caller attaches the icon's motion, which plays on the active tab).
+export function updateNavigationBar(navEl, activeTab, onArrive) {
+  clearTimeout(navEl._navIconTimer);
+  let arriving = null;
   for (const tab of NAV_TABS) {
     const btn = navEl.querySelector(`[data-nav="${tab.id}"]`);
     if (!btn) continue;
     const active = tab.id === activeTab;
-    if (active === btn.hasAttribute('aria-current')) continue;
-    if (active) btn.setAttribute('aria-current', 'page');
-    else btn.removeAttribute('aria-current');
     const pill = btn.querySelector('.nav-tab-pill');
-    if (pill) pill.innerHTML = iconSvg(active ? tab.fill : tab.outline, 24);
+    if (active !== btn.hasAttribute('aria-current')) {
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    }
+    const wanted = active ? tab.fill : tab.outline;
+    if (!pill || pill.dataset.icon === wanted) continue;
+    if (active) arriving = { pill, wanted };
+    else {
+      pill.dataset.icon = wanted;
+      pill.innerHTML = iconSvg(wanted, 24);
+    }
   }
+  if (!arriving) return;
+  const land = () => {
+    arriving.pill.dataset.icon = arriving.wanted;
+    arriving.pill.innerHTML = iconSvg(arriving.wanted, 24);
+    if (typeof onArrive === 'function') onArrive();
+  };
+  const ms = navPillArrivalMs();
+  if (ms) navEl._navIconTimer = setTimeout(land, ms);
+  else land();
 }
 
 export function renderNavigationBar(activeTab) {
@@ -76,7 +105,7 @@ export function renderNavigationBar(activeTab) {
           data-nav="${tab.id}"
           ${active ? 'aria-current="page"' : ''}
         >
-          <span class="nav-tab-pill">${iconSvg(iconName, 24)}</span>
+          <span class="nav-tab-pill" data-icon="${iconName}">${iconSvg(iconName, 24)}</span>
           <span class="text-label-medium">${escapeHtml(tab.label)}</span>
         </button>
       `;

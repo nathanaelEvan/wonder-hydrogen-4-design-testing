@@ -146,6 +146,7 @@ img {
 }
 
 .screen {
+  position: relative; /* anchors the FAB: it must not depend on the enter animation's transform */
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -353,7 +354,7 @@ img {
 }
 
 .btn-tonal:active:not(:disabled, [aria-disabled="true"]) {
-  background-color: var(--bg-selected);
+  background-color: var(--button-bg-tonal-pressed);
 }
 
 .btn-neutral-tonal {
@@ -450,9 +451,11 @@ img {
 }
 
 .fab {
-  position: fixed;
+  /* absolute to .screen, which ends at the navigation bar: a fixed FAB took the screen's enter
+     transform as its containing block for the first frames and jumped down afterwards */
+  position: absolute;
   right: var(--safe-right);
-  bottom: calc(var(--space-20) + var(--space-4) + var(--app-inset-bottom));
+  bottom: var(--space-4);
   z-index: 15;
   display: inline-flex;
   align-items: center;
@@ -552,7 +555,7 @@ img {
 .chip--selected {
   background-color: var(--chip-bg-selected);
   color: var(--chip-on-selected);
-  border-color: transparent;
+  border-color: var(--chip-outline-selected); /* a defined edge, so the lime chip sits on the surface, not in it */
 }
 
 .chip:active:not([aria-pressed="true"]) {
@@ -1905,4 +1908,138 @@ dialog::backdrop {
 .look-today-info {
   flex: 1 1 9rem;
   min-inline-size: 0;
+}
+
+/* desktop frame: the sheet sits in the top layer, outside the phone's clip, so it takes the screen's
+   own bottom corners itself (device-shell.css: --dsh-radius - --dsh-bezel); a real phone clips it */
+html[data-shell="frame"] .bottom-sheet[open],
+html[data-shell="frame"] .bottom-sheet[data-dsh-closing] {
+  border-end-start-radius: calc(var(--dsh-radius) - var(--dsh-bezel));
+  border-end-end-radius: calc(var(--dsh-radius) - var(--dsh-bezel));
+  overflow: hidden;
+}
+
+/* the new tab lights up as the pill arrives (60% of its slide), not before; the old one dims at once */
+.nav-tab-pill {
+  transition: color var(--dur-short-2) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-tab[aria-current="page"],
+  .nav-tab[aria-current="page"] .nav-tab-pill {
+    transition-delay: calc(var(--dur-spring) * 0.6);
+  }
+}
+
+/* trailing overflow menu (kebab): the 48px target stays, the icon's visual edge sits 16px from the
+   card edge as in Material 3 list items (card padding 12 + 12 inset - 8) */
+.planner-day-card > .icon-btn:last-child {
+  margin-inline-end: calc(-1 * var(--space-2));
+}
+
+/* Beranda week pager: one week per page, swiped with scroll-snap (and mouse-drag in the desktop
+   frame), with ‹ › buttons as the visible alternative to the swipe */
+.week-pager-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.week-pager-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-inline-end: calc(-1 * var(--space-3)); /* the last chevron's icon sits on the 16px margin */
+  color: var(--on-surface-default);
+}
+
+.week-pager-prev .icon {
+  transform: scaleX(-1); /* the set has chevron-right only */
+}
+
+.icon-btn:disabled {
+  color: var(--on-surface-subtle);
+  opacity: 0.5;
+}
+
+.week-pager {
+  display: flex;
+  margin-inline: calc(-1 * var(--space-1));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.week-pager > .week-page {
+  flex: 0 0 100%;
+  min-inline-size: calc(7 * max(var(--target), 2.5rem));
+  margin-inline: 0;
+  overflow: visible;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.week-page--other .week-strip-day {
+  color: var(--on-surface-subtle);
+}
+
+/* pull to refresh indicator: follows the pull (damped), its icon turns with the pull, spins while
+   loading; it springs back when released short of the threshold */
+.ptr {
+  position: absolute;
+  inset-block-start: calc(var(--app-inset-top) + var(--space-2));
+  inset-inline-start: 50%;
+  z-index: 31;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-01);
+  color: var(--icon-action-on-surface);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  opacity: var(--ptr-progress, 0);
+  translate: -50% calc(var(--ptr-pull, 0px) - 56px);
+  transition: translate var(--dur-short-3) var(--ease-exit), opacity var(--dur-short-3) var(--ease-exit);
+}
+
+.ptr.is-pulling {
+  transition: none;
+}
+
+.ptr .icon {
+  rotate: calc(var(--ptr-progress, 0) * 270deg);
+}
+
+.ptr.is-armed {
+  color: var(--on-accent-default);
+  background-color: var(--bg-accent-default);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ptr.is-refreshing .icon {
+    animation: spin 0.9s linear infinite;
+  }
+}
+
+/* the FAB pops in on its own instead of sliding with the screen: its -8px start cancels the screen's
+   +8px enter slide (same duration and easing), so its position never moves while the tab enters */
+@media (prefers-reduced-motion: no-preference) {
+  .screen-enter .fab {
+    animation: fab-enter var(--dur-short-3) var(--ease-enter);
+  }
+}
+
+@keyframes fab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

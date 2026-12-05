@@ -2,7 +2,7 @@ import { getState, completeOnboarding, resetToEmptyWardrobe } from './state.js';
 import { attachKubaiMotions } from './icons.js';
 import { escapeHtml, renderNavigationBar, updateNavigationBar } from './components.js';
 import { renderOnboarding, handleOnboardingAction } from './screens/onboarding.js';
-import { renderBeranda, handleBerandaAction } from './screens/beranda.js';
+import { renderBeranda, bindBerandaEvents, handleBerandaAction } from './screens/beranda.js';
 import { renderLemari, bindLemariEvents, handleLemariAction } from './screens/lemari.js';
 import { renderTambah, bindTambahEvents, handleTambahAction, resetTambahDraft } from './screens/tambah.js';
 import { renderDetail, handleDetailAction } from './screens/detail.js';
@@ -11,6 +11,8 @@ import { renderPlanner, handlePlannerAction } from './screens/planner.js';
 import { renderLepas, bindLepasEvents, handleLepasAction } from './screens/lepas.js';
 import { renderLacak, handleLacakAction } from './screens/lacak.js';
 import { renderDampak, handleDampakAction } from './screens/dampak.js';
+import { renderSkeleton } from './skeletons.js';
+import { attachPullToRefresh } from './pull-refresh.js';
 
 const MAIN_TABS = new Set(['beranda', 'lemari', 'planner', 'dampak']);
 
@@ -385,13 +387,17 @@ function render({ freshScreen = false } = {}) {
       bottomNavEl.innerHTML = renderNavigationBar(currentRoute.name);
     } else {
       // Update in place so the active pill fades in instead of cutting (rule 14).
-      updateNavigationBar(bottomNavEl, currentRoute.name);
+      updateNavigationBar(bottomNavEl, currentRoute.name, () => attachKubaiMotions(bottomNavEl));
     }
   } else {
     bottomNavEl.hidden = true;
     bottomNavEl.innerHTML = '';
   }
 
+  if (MAIN_TABS.has(currentRoute.name)) {
+    attachPullToRefresh(mainEl.querySelector('.screen'), mainEl.querySelector('.screen-scroll'), refreshCurrentScreen);
+  }
+  if (currentRoute.name === 'beranda') bindBerandaEvents(mainEl);
   if (currentRoute.name === 'lemari') bindLemariEvents(mainEl, ctx);
   if (currentRoute.name === 'tambah') bindTambahEvents(mainEl, ctx);
   if (currentRoute.name === 'lepas') bindLepasEvents(mainEl, ctx);
@@ -410,6 +416,15 @@ document.addEventListener('click', (e) => {
   const navBtn = e.target.closest('[data-nav]');
   if (navBtn) {
     const tab = navBtn.dataset.nav;
+    // the tab you are on: back to the top, as native tab bars do; never a re-render (refresh is pull-down)
+    if (tab === currentRoute.name) {
+      const scroller = mainEl.querySelector('.screen-scroll');
+      if (scroller) {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      return;
+    }
     routeHistory = [];
     navigate({ name: tab }, { replace: true });
     return;
@@ -545,4 +560,34 @@ function releaseSheetDrag(e) {
 sheetGrabEl?.addEventListener('pointerup', releaseSheetDrag);
 sheetGrabEl?.addEventListener('pointercancel', releaseSheetDrag);
 
-render();
+// Pull to refresh: fetch the screen's data again (local in the prototype, so a short simulated wait),
+// then re-render in place (scroll and focus kept).
+async function refreshCurrentScreen() {
+  announce('Memuat ulang…');
+  const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 900;
+  await new Promise((resolve) => setTimeout(resolve, wait));
+  render();
+  announce('Sudah yang terbaru');
+}
+
+// First load shows the screen's skeleton while its data "loads" (screens/states.md). A deep link
+// (?screen=…) opens straight on the content; add &loading to keep the skeleton on screen (demo, checker).
+function showSkeleton() {
+  mainEl.innerHTML = renderSkeleton(currentRoute.name);
+  if (MAIN_TABS.has(currentRoute.name)) {
+    bottomNavEl.hidden = false;
+    bottomNavEl.innerHTML = renderNavigationBar(currentRoute.name);
+  }
+  announce('Memuat…');
+}
+
+const bootQuery = new URLSearchParams(location.search);
+if (bootQuery.has('loading')) {
+  showSkeleton();
+} else if (bootQuery.has('screen')) {
+  render();
+} else {
+  showSkeleton();
+  setTimeout(render, 700);
+}
+

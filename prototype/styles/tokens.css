@@ -81,6 +81,10 @@
   --bg-neutral-default: light-dark(var(--p-neutral-200), var(--p-neutral-700));
   --bg-neutral-subtle-pressed: color-mix(in oklab, var(--on-surface-default) 10%, var(--bg-neutral-subtle));
   --bg-selected: light-dark(var(--brand-100), var(--brand-800));
+  /* tonal buttons: one step stronger than brand-subtle so the button reads as a shape on the canvas
+     (brand-50 on the warm canvas was ~1.05:1, invisible as a container) */
+  --bg-brand-tonal: light-dark(var(--brand-100), var(--brand-800));
+  --bg-brand-tonal-pressed: light-dark(var(--brand-200), var(--brand-700));
   /* lime accent: selected chips, highlights. Fill only; text on it is on-accent */
   --bg-accent-default: light-dark(var(--p-lime-300), var(--p-lime-300));
   --bg-accent-subtle: light-dark(var(--p-lime-100), color-mix(in oklab, var(--p-lime-300) 20%, var(--p-neutral-900)));
@@ -135,6 +139,7 @@
   --outline-surface-01: light-dark(var(--p-neutral-200), var(--p-neutral-800));
   --outline-neutral: light-dark(var(--p-neutral-300), var(--p-neutral-600));   /* decorative: dividers, card edges */
   --outline-control: light-dark(var(--p-neutral-500), var(--p-neutral-500));   /* control boundaries, 3:1 (WCAG 1.4.11) */
+  --outline-accent: light-dark(color-mix(in oklab, var(--p-lime-400) 55%, var(--brand-700)), var(--p-lime-400)); /* edge of a lime fill */
   --outline-focus: light-dark(var(--brand-500), var(--brand-300));
   --outline-error: light-dark(var(--p-red-600), var(--p-red-300));
 
@@ -156,6 +161,7 @@
   --chip-outline: var(--outline-control);
   --chip-bg-pressed: var(--bg-neutral-subtle-pressed);
   --chip-bg-selected: var(--bg-accent-default);
+  --chip-outline-selected: var(--outline-accent);
   --chip-on-selected: var(--on-accent-default);
 
   /* button: Material emphasis (filled, tonal, outlined, text) x tone (brand default, danger).
@@ -163,7 +169,8 @@
   --button-bg: var(--bg-brand-default);
   --button-on: var(--on-brand-default);
   --button-bg-pressed: var(--bg-brand-default-pressed);
-  --button-bg-tonal: var(--bg-brand-subtle);
+  --button-bg-tonal: var(--bg-brand-tonal);
+  --button-bg-tonal-pressed: var(--bg-brand-tonal-pressed);
   --button-on-tonal: var(--on-brand-subtle-default);
   --button-bg-danger: var(--bg-error-default);
   --button-on-danger: var(--on-error-default);
