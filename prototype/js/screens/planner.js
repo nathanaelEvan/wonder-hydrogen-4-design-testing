@@ -7,6 +7,7 @@ import {
 import {
   getState,
   getLookById,
+  getItemById,
   assignLookToDay,
   movePlannerDay,
   removePlannerDay,
@@ -41,6 +42,40 @@ function findRepeatedLooks(planner) {
   return null;
 }
 
+const SLOT_ORDER = ['Atasan', 'Bawahan', 'Sepatu', 'Aksesori'];
+const SLOT_ICONS = {
+  Atasan: 'outline/shirt',
+  Bawahan: 'outline/hanger',
+  Sepatu: 'outline/footprints',
+  Aksesori: 'outline/glasses',
+};
+
+// The look's four slots as whole photos in one row; an empty slot keeps its place with an icon.
+function renderPieces(look) {
+  return `<span class="planner-pieces" aria-hidden="true">${SLOT_ORDER.map((slot) => {
+    const item = look.slots?.[slot] ? getItemById(look.slots[slot]) : null;
+    return item?.photo
+      ? `<span class="planner-piece"><img src="${escapeHtml(item.photo)}" alt="" loading="lazy" /></span>`
+      : `<span class="planner-piece planner-piece--empty">${iconSvg(SLOT_ICONS[slot], 20)}</span>`;
+  }).join('')}</span>`;
+}
+
+// Opened from Beranda's week strip or Padu padan: bring that day into view and mark it briefly.
+let lastFocusSeq = null;
+export function bindPlannerEvents(root, ctx) {
+  const route = ctx.route;
+  if (route.focusDay == null || lastFocusSeq === route._seq) return;
+  lastFocusSeq = route._seq;
+  const card = root.querySelector(`[data-planner-day="${route.focusDay}"]`);
+  if (!card) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => {
+    card.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    card.classList.add('is-focused');
+    setTimeout(() => card.classList.remove('is-focused'), 1600);
+  });
+}
+
 export function renderPlanner() {
   const state = getState();
   const hasAnyLook = state.planner.some((d) => Boolean(d.lookId));
@@ -64,15 +99,12 @@ export function renderPlanner() {
   } else {
     const bannerHtml = repeatInfo?.look
       ? `
-        <div class="banner-warning" role="status">
-          <div class="flex-row gap-2 flex-1">
-            ${iconSvg('outline/repeat', 20)}
-            <span class="text-body-medium">${escapeHtml(repeatInfo.look.name)} dipakai ${repeatInfo.days.length}× (${repeatInfo.days.map((d) => formatDayShort(d.dayShort)).join(' & ')})</span>
-          </div>
+        <div class="planner-repeat" role="status">
+          ${iconSvg('outline/repeat', 20)}
+          <span class="text-body-medium planner-repeat-text">${escapeHtml(repeatInfo.look.name)} dipakai ${repeatInfo.days.length}× (${repeatInfo.days.map((d) => formatDayShort(d.dayShort)).join(' & ')})</span>
           <button
             type="button"
             class="btn btn-text btn-compact"
-            style="color: var(--on-warning-subtle-default); padding-inline: var(--space-3);"
             data-action="planner-replace-repeat"
             data-day-index="${repeatInfo.days[1].idx}"
           >Ganti</button>
@@ -85,69 +117,79 @@ export function renderPlanner() {
         const isToday = idx === state.todayDayIndex;
         const look = day.lookId ? getLookById(day.lookId) : null;
         const isRepeated = repeatInfo && day.lookId === repeatInfo.lookId && repeatInfo.days.some((d, i) => i > 0 && d.idx === idx);
-        const subText = [isToday ? 'Hari ini' : '', day.event].filter(Boolean).join(' · ') || 'Belum ada acara';
+        const dayLabel = `${formatDayShort(day.dayShort)}, ${day.dateNum} Des`;
 
         return `
-          <div class="planner-day-card ${isToday ? 'planner-day-card--today' : ''}">
-            <div class="planner-day-col">
-              <span class="text-label-small text-muted">${escapeHtml(formatDayShort(day.dayShort))}</span>
-              <span class="text-title-medium tabular">${escapeHtml(day.dateNum)}</span>
-            </div>
-
+          <article class="planner-card ${isToday ? 'planner-card--today' : ''}" data-planner-day="${idx}">
             <button
               type="button"
-              class="flex-row gap-3 flex-1 planner-day-main"
+              class="planner-card-head"
               data-action="planner-pick-look"
               data-day-index="${idx}"
+              aria-label="${escapeHtml(dayLabel)}${isToday ? ', hari ini' : ''}: ${escapeHtml(look ? look.name : 'belum ada look')}. ${look ? 'Ganti look' : 'Pasang look'}"
             >
-              ${
-                look
-                  ? renderLookCollage(look.slots, { compact: true })
-                  : `<div class="planner-thumb planner-thumb--empty">${iconSvg('outline/plus', 20)}</div>`
-              }
-              <div class="flex-col flex-1" style="min-inline-size: 0;">
-                <span class="text-title-medium text-clamp-1">
-                  ${look ? escapeHtml(look.name) + (isRepeated ? ' (Berulang)' : '') : 'Belum ada look'}
+              <span class="planner-date">
+                <span class="text-label-small">${escapeHtml(formatDayShort(day.dayShort))}</span>
+                <span class="text-title-medium tabular">${escapeHtml(day.dateNum)}</span>
+              </span>
+              <span class="planner-card-text">
+                <span class="text-title-medium">${look ? escapeHtml(look.name) : 'Belum ada look'}</span>
+                <span class="text-body-medium text-muted">${escapeHtml(day.event || 'Belum ada acara')}</span>
+                <span class="planner-card-meta">
+                  <span class="flex-row gap-1">${iconSvg(day.weatherIcon, 16)}<span class="text-label-small tabular">${escapeHtml(day.temp)} ${escapeHtml(day.weatherLabel || '')}</span></span>
+                  ${isToday ? '<span class="pop-sticker pop-sticker--lime pop-sticker--sm text-label-small">Hari ini</span>' : ''}
+                  ${isRepeated ? '<span class="pop-sticker pop-sticker--plain pop-sticker--sm text-label-small">Berulang</span>' : ''}
                 </span>
-                <span class="text-body-medium text-muted text-clamp-1">
-                  ${escapeHtml(subText)}
-                </span>
-                <div class="flex-row gap-1 text-muted">
-                  ${iconSvg(day.weatherIcon, 16)}
-                  <span class="text-label-small tabular">${escapeHtml(day.temp)}</span>
-                </div>
-              </div>
+              </span>
             </button>
-
             <button
               type="button"
-              class="icon-btn"
+              class="icon-btn planner-card-menu"
               data-action="planner-day-menu"
               data-day-index="${idx}"
-              aria-label="Opsi untuk ${escapeHtml(formatDayShort(day.dayShort))}, ${escapeHtml(day.dateNum)} Des"
+              aria-label="Opsi untuk ${escapeHtml(dayLabel)}"
             >
               ${iconSvg('outline/more-vertical', 20)}
             </button>
-          </div>
+            <button
+              type="button"
+              class="planner-card-body"
+              data-action="planner-pick-look"
+              data-day-index="${idx}"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              ${
+                look
+                  ? renderPieces(look)
+                  : `<span class="planner-empty-slot">${iconSvg('outline/plus', 20)}<span class="text-body-medium">Pasang look</span></span>`
+              }
+            </button>
+          </article>
         `;
       })
       .join('');
 
     bodyHtml = `
       ${bannerHtml}
-      <div class="flex-col gap-2">
+      <div class="planner-list">
         ${daysHtml}
       </div>
     `;
   }
 
+  const plannedCount = state.planner.filter((d) => d.lookId).length;
+
   return `
-    <div class="screen screen-enter">
-      <div class="screen-scroll screen-scroll--tight">
+    <div class="screen screen-enter planner-screen">
+      <div class="screen-scroll">
         <header class="flex-between gap-2 screen-header">
           <div class="flex-col">
             <h1 class="text-headline-medium">Planner</h1>
-            <span class="text-body-medium text-muted">7 – 13 Desember 2026</span>
+            <span class="planner-title">
+              <span class="text-body-medium text-muted">7 – 13 Des</span>
+              ${hasAnyLook ? `<span class="pop-sticker pop-sticker--lime pop-sticker--sm text-label-small tabular">${plannedCount}/7 siap</span>` : ''}
+            </span>
           </div>
           <button type="button" class="btn btn-tonal btn-compact" data-action="planner-auto-fill">
             ${iconSvg('outline/sparkles', 20)}

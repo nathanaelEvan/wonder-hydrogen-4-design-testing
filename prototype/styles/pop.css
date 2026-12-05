@@ -1,0 +1,459 @@
+/*
+  pop.css: Beranda and Planner, "Lemari Pop" redesign (same family as lemari.css).
+  Big photos first, details under them, lime stickers as fills (never as text colour), small tilts.
+  Semantic tokens only; 4px grid; motion from tokens, reduced-motion safe.
+*/
+
+/* ---------------------------------------------------------------- shared stickers */
+.pop-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 2rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.pop-sticker--sm {
+  min-block-size: 1.5rem;
+  padding-inline: var(--space-2);
+}
+
+.pop-sticker--lime {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+  box-shadow: inset 0 0 0 1px var(--outline-accent);
+  rotate: -3deg;
+}
+
+.pop-sticker--plain {
+  background-color: var(--bg-surface-01);
+  color: var(--on-surface-default);
+  box-shadow: inset 0 0 0 1px var(--outline-surface-01);
+}
+
+.pop-sticker--plain .icon {
+  color: var(--icon-action-on-surface);
+}
+
+.pop-sticker--brand {
+  background-color: var(--bg-brand-default);
+  color: var(--on-brand-default);
+  rotate: 3deg;
+}
+
+/* ================================================================ Beranda */
+.beranda-screen .screen-scroll {
+  gap: var(--space-6);
+}
+
+.beranda-screen .beranda-avatar {
+  background-color: var(--bg-accent-subtle);
+  color: var(--on-accent-subtle-default);
+  border-radius: var(--radius-full);
+}
+
+/* ---------------------------------------------------------------- hero: today's look */
+.beranda-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-sheet);
+  background-color: var(--bg-surface-01);
+  box-shadow: inset 0 0 0 1px var(--outline-surface-01);
+}
+
+.beranda-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* the flat lay: every piece whole and big, on a lime board, each a polaroid you can open */
+.beranda-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-l);
+  background-color: var(--bg-accent-subtle);
+}
+
+.beranda-board--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* three pieces: the top spans two rows on the left, the other two stack beside it */
+.beranda-board--3 .beranda-board-piece--1 {
+  grid-row: span 2;
+}
+
+.beranda-board-piece {
+  display: block;
+  min-inline-size: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius-m);
+  background-color: var(--bg-surface-01);
+  box-shadow: var(--shadow-float);
+  rotate: -2deg;
+  transition: rotate var(--dur-short-2) var(--ease-spring), transform var(--dur-short-2) var(--ease-spring);
+}
+
+.beranda-board-piece:nth-child(2) { rotate: 2deg; }
+.beranda-board-piece:nth-child(3) { rotate: 1deg; }
+.beranda-board-piece:nth-child(4) { rotate: -1deg; }
+
+.beranda-board-piece img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+.beranda-board-piece:active {
+  rotate: 0deg;
+  transform: scale(0.96);
+  transition-duration: var(--dur-short);
+}
+
+.beranda-hero-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.beranda-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* the text button's label lines up with the card's right padding; its 48px target stays */
+.beranda-hero-edit {
+  flex-shrink: 0;
+  margin-block-start: calc(-1 * var(--space-3));
+  margin-inline-end: calc(-1 * var(--space-4));
+}
+
+/* ---------------------------------------------------------------- shortcut tiles */
+.beranda-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.beranda-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-block-size: 8rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-l);
+  text-align: start;
+  transition: transform var(--dur-short-2) var(--ease-spring);
+}
+
+.beranda-tile:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-short);
+}
+
+.beranda-tile--brand {
+  background-color: var(--bg-brand-default);
+  color: var(--on-brand-default);
+}
+
+.beranda-tile--lime {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+}
+
+.beranda-tile-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-12);
+  block-size: var(--space-12);
+  border-radius: var(--radius-full);
+  rotate: -8deg;
+}
+
+.beranda-tile--brand .beranda-tile-icon {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+}
+
+.beranda-tile--lime .beranda-tile-icon {
+  background-color: var(--bg-surface-01);
+  color: var(--icon-action-on-surface);
+}
+
+/* ---------------------------------------------------------------- "kangen dipakai" card */
+.beranda-kangen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-l);
+  background-color: var(--bg-accent-subtle);
+  color: var(--on-accent-subtle-default);
+  text-align: start;
+  transition: transform var(--dur-short-2) var(--ease-spring);
+}
+
+.beranda-kangen:active {
+  transform: scale(0.98);
+  transition-duration: var(--dur-short);
+}
+
+.beranda-kangen {
+  flex-wrap: wrap;
+}
+
+/* at large text the words drop under the photos instead of running off the card */
+.beranda-kangen-text {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+.beranda-kangen-fan {
+  display: flex;
+  flex-shrink: 0;
+  padding-inline-end: var(--space-2);
+}
+
+.beranda-kangen-photo {
+  display: block;
+  inline-size: var(--space-12);
+  block-size: var(--space-14);
+  padding: var(--space-1);
+  border-radius: var(--radius-m);
+  background-color: var(--bg-surface-01);
+  box-shadow: var(--shadow-float);
+  rotate: -8deg;
+}
+
+.beranda-kangen-photo + .beranda-kangen-photo {
+  margin-inline-start: calc(-1 * var(--space-6));
+  rotate: 4deg;
+}
+
+.beranda-kangen-photo:nth-child(3) {
+  rotate: 12deg;
+}
+
+.beranda-kangen-photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+/* ================================================================ Planner */
+.planner-screen .screen-scroll {
+  gap: var(--space-4);
+}
+
+.planner-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.planner-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* one big card per day: header (date + look + event) beside the kebab, then the look's pieces,
+   whole, across the card. Three separate targets, so no hit area overlaps another. */
+.planner-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  row-gap: var(--space-3);
+  padding: var(--space-4) var(--space-1) var(--space-4) var(--space-4);
+  border-radius: var(--radius-sheet);
+  background-color: var(--bg-surface-01);
+  box-shadow: inset 0 0 0 1px var(--outline-surface-01);
+  scroll-margin-block: var(--space-4);
+  transition: box-shadow var(--dur-medium) var(--ease-standard);
+}
+
+.planner-card--today {
+  background-color: var(--bg-brand-subtle);
+  box-shadow: none;
+}
+
+.planner-card.is-focused {
+  box-shadow: inset 0 0 0 2px var(--bg-brand-default);
+}
+
+.planner-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  border-radius: var(--radius-l);
+  text-align: start;
+}
+
+.planner-card-body {
+  grid-column: 1 / -1;
+  display: block;
+  margin-inline-end: var(--space-3);
+  border-radius: var(--radius-l);
+}
+
+.planner-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--space-14);
+  block-size: var(--space-14);
+  border-radius: var(--radius-l);
+  background-color: var(--bg-surface-02);
+  color: var(--on-surface-default);
+}
+
+.planner-card--today .planner-date {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+  rotate: -4deg;
+}
+
+.planner-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+}
+
+.planner-card-text > * {
+  overflow-wrap: anywhere;
+}
+
+.planner-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-block-start: var(--space-1);
+  color: var(--on-surface-muted);
+}
+
+.planner-card-meta .icon {
+  color: var(--icon-action-on-surface);
+}
+
+/* the pieces: one row of whole photos, polaroid tilt, under the details' header */
+.planner-pieces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.planner-piece {
+  display: block;
+  padding: var(--space-1);
+  border-radius: var(--radius-m);
+  background-color: var(--bg-surface-01);
+  box-shadow: var(--shadow-float);
+  rotate: -2deg;
+}
+
+.planner-piece:nth-child(even) {
+  rotate: 2deg;
+}
+
+.planner-piece img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+.planner-piece--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background-color: var(--bg-surface-02);
+  color: var(--icon-surface-muted);
+  box-shadow: none;
+}
+
+/* a day without a look: a dashed slot that invites a pick */
+.planner-empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--space-16);
+  border-radius: var(--radius-l);
+  border: 1px dashed var(--outline-neutral);
+  color: var(--on-surface-muted);
+}
+
+.planner-card-body:active .planner-pieces,
+.planner-card-body:active .planner-empty-slot {
+  transform: scale(0.98);
+}
+
+.planner-pieces,
+.planner-empty-slot {
+  transition: transform var(--dur-short-2) var(--ease-spring);
+}
+
+.planner-card-menu {
+  margin-block-start: calc(-1 * var(--space-1));
+}
+
+/* the repeat warning: roomier, a sticker-like icon */
+.planner-repeat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  border-radius: var(--radius-l);
+  background-color: var(--bg-warning-subtle);
+  color: var(--on-warning-subtle-default);
+}
+
+.planner-repeat {
+  flex-wrap: wrap;
+}
+
+.planner-repeat-text {
+  flex: 1 1 10rem;
+  min-inline-size: 0;
+}
+
+.planner-repeat .btn {
+  color: var(--on-warning-subtle-default);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beranda-board-piece,
+  .beranda-tile,
+  .beranda-kangen,
+  .planner-pieces,
+  .planner-empty-slot {
+    transition: none;
+  }
+}

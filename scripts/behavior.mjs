@@ -8,7 +8,8 @@
   Checks: skeleton on first load then content; FAB never moves while a tab enters; the nav pill moves
   before the new tab's icon lights up; tapping the current tab does not re-render; pull to refresh
   arms, spins and reloads; the Beranda week pager opens on this week and pages with its buttons;
-  the open sheet takes the phone's bottom corners in the desktop frame; no console errors.
+  the open sheet takes the phone's bottom corners in the desktop frame and a dragged sheet is clipped
+  at the screen edge; no console errors.
 */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -170,6 +171,14 @@ try {
       resolve({ open: d.open, shell: document.documentElement.dataset.shell, radius: cs.borderEndStartRadius }); }, 900);
   })`);
   check('desktop frame: sheet has the phone screen bottom corners', sheet.open && sheet.shell === 'frame' && parseFloat(sheet.radius) >= 30, JSON.stringify(sheet));
+  // 8. desktop frame: a sheet dragged down is cut at the screen's bottom edge, not drawn past the phone
+  const drag = await desk.evaluate(`new Promise((resolve) => {
+    const d = document.getElementById('app-sheet');
+    d.style.setProperty('--sheet-y', '120px');
+    requestAnimationFrame(() => { const cs = getComputedStyle(d);
+      resolve({ translate: cs.translate, clip: cs.clipPath }); d.style.removeProperty('--sheet-y'); });
+  })`);
+  check('desktop frame: a dragged sheet is clipped at the screen edge', /120px/.test(drag.translate) && /inset\(0px 0px 120px/.test(drag.clip), JSON.stringify(drag));
   if (desk.errors.length) check('no console errors (frame)', false, desk.errors.slice(0, 3).join(' | '));
   else check('no console errors (frame)', true);
   desk.close();

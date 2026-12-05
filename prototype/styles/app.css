@@ -1664,6 +1664,18 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+/* The sheet's drag / enter / exit offset. One registered property drives both the move and, in the
+   desktop frame, the clip below the screen edge, so a dragged sheet never shows past the phone. */
+@property --sheet-y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.bottom-sheet {
+  translate: 0 var(--sheet-y);
+}
+
 .bottom-sheet[open] {
   display: flex;
   flex-direction: column;
@@ -1779,12 +1791,8 @@ dialog::backdrop {
 }
 
 @keyframes sheet-up {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
+  from { --sheet-y: 100%; }
+  to { --sheet-y: 0px; }
 }
 
 @keyframes shutter-flash {
@@ -1917,6 +1925,10 @@ html[data-shell="frame"] .bottom-sheet[data-dsh-closing] {
   border-end-start-radius: calc(var(--dsh-radius) - var(--dsh-bezel));
   border-end-end-radius: calc(var(--dsh-radius) - var(--dsh-bezel));
   overflow: hidden;
+  /* the top layer is not clipped by the phone: cut off whatever has moved below the screen edge,
+     with the screen's own bottom curve */
+  clip-path: inset(0 0 var(--sheet-y) 0 round var(--radius-sheet) var(--radius-sheet)
+    calc(var(--dsh-radius) - var(--dsh-bezel)) calc(var(--dsh-radius) - var(--dsh-bezel)));
 }
 
 /* the new tab lights up as the pill arrives (60% of its slide), not before; the old one dims at once */

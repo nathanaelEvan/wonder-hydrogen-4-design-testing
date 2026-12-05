@@ -95,3 +95,18 @@ Feedback: "boring banget dan super standard"; jiwanya harus fun dan stylish. Ref
 - Finch/Tolan: pilihan kategori yang dipilih "melompat" (tilt + ring): kategori terpilih miring -6°,
   ring brand, label jadi stiker lime, dengan pop spring-bouncy satu kali saat dipilih.
 - Stat ringan di header (stiker "12 baju") alih-alih kartu statistik (anti-pattern 2×2 stat grid).
+
+## Beranda & Planner "Lemari Pop" (prototype) — 2026-12-06
+[5 Minute Journal home](https://mobbin.com/screens/9a2d8636-168b-4bf5-b45e-40c2f18a1829),
+[stoic. home](https://mobbin.com/screens/d9d4263b-7fd0-4150-addc-31a25d1b369d),
+[Ladder this week](https://mobbin.com/screens/9b260c67-2a4a-40a3-b78b-6e12aa1af807),
+[Doji looks](https://mobbin.com/screens/26dec78d-3a15-4982-9591-1b619ed497cf),
+[BitePal today](https://mobbin.com/screens/a293713d-ead0-4d61-8ef9-fb19cabe2c54).
+- 5 Minute Journal / stoic.: sapaan besar + strip minggu, lalu satu kartu utama yang lega: Beranda
+  jadi sapaan headline + pager minggu + kartu "Look hari ini" besar.
+- Doji: look tampil sebagai foto besar, bukan thumbnail 2×2 kecil: semua item look tampil utuh di
+  papan lime (polaroid miring), tiap foto bisa diketuk ke foto aslinya (Detail baju); detail di bawah.
+- Ladder: satu kartu per hari dengan tanggal di kiri dan aksi ⋮: Planner jadi kartu besar per hari,
+  header (tanggal, look, acara, cuaca) lalu baris 4 foto item utuh; hari kosong = slot putus-putus.
+- Diambil juga: tile pintasan berwarna (brand / lime) dan kartu "kangen dipakai" dengan kipas foto.
+  Ditinggal: kartu refleksi/statistik mereka (bukan tugas layar ini).

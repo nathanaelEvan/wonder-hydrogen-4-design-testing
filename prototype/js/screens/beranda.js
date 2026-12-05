@@ -1,16 +1,25 @@
 import { iconSvg } from '../icons.js';
 import {
   escapeHtml,
-  renderKartuCuaca,
   renderLookCollage,
   renderEmptyState,
 } from '../components.js';
 import {
   getState,
   getLookById,
+  getItemById,
   getRarelyUsedItems,
   wearLookToday,
 } from '../state.js';
+
+const SLOT_ORDER = ['Atasan', 'Bawahan', 'Sepatu', 'Aksesori'];
+
+// The look's pieces with photos, in wearing order: the hero board lays them out like a flat lay.
+function lookPieces(look) {
+  return SLOT_ORDER.map((slot) => (look.slots?.[slot] ? getItemById(look.slots[slot]) : null)).filter(
+    (it) => it && it.photo
+  );
+}
 
 function getGreetingPrefix() {
   const hour = new Date().getHours();
@@ -174,34 +183,46 @@ export function renderBeranda() {
       </div>
     `;
   } else {
+    const pieces = lookPieces(todayLook);
     const filledCount = Object.values(todayLook.slots || {}).filter(Boolean).length;
+    const board = pieces.length
+      ? pieces
+          .map(
+            (it, i) => `
+              <button
+                type="button"
+                class="beranda-board-piece beranda-board-piece--${i + 1}"
+                data-action="beranda-open-item"
+                data-item-id="${escapeHtml(it.id)}"
+                aria-label="Lihat foto ${escapeHtml(it.name)}"
+              >
+                <img src="${escapeHtml(it.photo)}" alt="" loading="lazy" />
+              </button>`
+          )
+          .join('')
+      : renderLookCollage(todayLook.slots);
     mainHeroHtml = `
-      <section class="surface-card flex-col gap-3" aria-label="Look hari ini">
-        <div class="look-today-row">
+      <section class="beranda-hero" aria-labelledby="beranda-hero-title">
+        <div class="beranda-hero-top">
+          <span class="pop-sticker pop-sticker--lime text-label-large">Look hari ini</span>
+          <span class="pop-sticker pop-sticker--plain text-label-large tabular">
+            ${iconSvg(todayPlan.weatherIcon, 20)}
+            <span>${escapeHtml(todayPlan.temp)} ${escapeHtml(todayPlan.weatherLabel || '')}</span>
+          </span>
+        </div>
+        <div class="beranda-board beranda-board--${Math.min(pieces.length, 4)}" role="group" aria-label="Isi ${escapeHtml(todayLook.name)}">${board}</div>
+        <div class="beranda-hero-row">
+          <div class="beranda-hero-text">
+            <h2 id="beranda-hero-title" class="text-title-medium">${escapeHtml(todayLook.name)}</h2>
+            <p class="text-body-medium text-muted">${escapeHtml(todayPlan.event || 'Aktivitas harian')}</p>
+          </div>
           <button
             type="button"
-            class="kartu-look look-today-card"
+            class="btn btn-text btn-compact beranda-hero-edit"
             data-action="open-look-in-padu"
             data-look-id="${escapeHtml(todayLook.id)}"
-            aria-label="${escapeHtml(todayLook.name)}, ${filledCount} item. Buka di Padu padan"
-          >
-            ${renderLookCollage(todayLook.slots, { compact: true })}
-            <div class="flex-col">
-              <span class="text-title-medium">${escapeHtml(todayLook.name)}</span>
-              <span class="text-label-small text-subtle tabular">${filledCount} item</span>
-            </div>
-          </button>
-          <div class="flex-col gap-2 look-today-info">
-            <h2 class="text-title-medium">Look hari ini</h2>
-            <p class="text-body-medium text-muted">${escapeHtml(todayPlan.event || 'Aktivitas harian')}</p>
-            <div>
-              ${renderKartuCuaca({
-                icon: todayPlan.weatherIcon,
-                temp: todayPlan.temp,
-                condition: todayPlan.weatherLabel,
-              })}
-            </div>
-          </div>
+            aria-label="Ubah ${escapeHtml(todayLook.name)} di Padu padan"
+          >Ubah</button>
         </div>
         <button
           type="button"
@@ -215,22 +236,24 @@ export function renderBeranda() {
     `;
   }
 
+  const kangenPhotos = rarelyUsed.filter((it) => it.photo).slice(0, 3);
+
   return `
-    <div class="screen screen-enter">
+    <div class="screen screen-enter beranda-screen">
       <div class="screen-scroll">
         <header class="flex-between screen-header">
           <div class="flex-col">
             <span class="text-label-small text-muted">${escapeHtml(getFormattedToday())}</span>
-            <h1 class="text-title-large">${escapeHtml(getGreetingPrefix())}, ${escapeHtml(firstName)}</h1>
+            <h1 class="text-headline-medium">${escapeHtml(getGreetingPrefix())}, ${escapeHtml(firstName)}</h1>
           </div>
-          <button type="button" class="icon-btn" data-action="go-dampak" aria-label="Ringkasan dampak dan profil">
+          <button type="button" class="icon-btn beranda-avatar" data-action="go-dampak" aria-label="Ringkasan dampak dan profil">
             ${iconSvg('outline/user', 24)}
           </button>
         </header>
 
         <section class="week-pager-wrap" aria-label="Kalender mingguan">
           <div class="week-pager-head">
-            <span class="text-label-large tabular" id="week-pager-label" aria-live="polite">${escapeHtml(WEEKS[CURRENT_WEEK].label)}</span>
+            <span class="text-label-small text-muted tabular" id="week-pager-label" aria-live="polite">${escapeHtml(WEEKS[CURRENT_WEEK].label)}</span>
             <div class="flex-row">
               <button type="button" class="icon-btn week-pager-prev" data-week-step="-1" aria-label="Minggu sebelumnya">
                 ${iconSvg('outline/chevron-right', 20)}
@@ -251,26 +274,36 @@ export function renderBeranda() {
 
         ${mainHeroHtml}
 
-        <div class="flex-row gap-3">
-          <button type="button" class="btn btn-tonal flex-1" data-action="go-tambah">
-            ${iconSvg('outline/camera', 20)}
-            <span>Tambah baju</span>
+        <div class="beranda-tiles">
+          <button type="button" class="beranda-tile beranda-tile--brand" data-action="go-tambah">
+            <span class="beranda-tile-icon">${iconSvg('outline/camera', 24)}</span>
+            <span class="flex-col">
+              <span class="text-title-medium">Tambah baju</span>
+              <span class="text-label-small tabular">${state.items.length} baju di lemari</span>
+            </span>
           </button>
-          <button type="button" class="btn btn-tonal flex-1" data-action="go-padu">
-            ${iconSvg('outline/shuffle', 20)}
-            <span>Padu padan</span>
+          <button type="button" class="beranda-tile beranda-tile--lime" data-action="go-padu">
+            <span class="beranda-tile-icon">${iconSvg('outline/shuffle', 24)}</span>
+            <span class="flex-col">
+              <span class="text-title-medium">Padu padan</span>
+              <span class="text-label-small tabular">${state.looks.length} look tersimpan</span>
+            </span>
           </button>
         </div>
 
         ${
           rarelyUsed.length > 0
-            ? `<button type="button" class="banner-accent" data-action="go-lepas">
-                <span class="icon-circle icon-circle--accent">
-                  ${iconSvg('outline/clock', 20)}
+            ? `<button type="button" class="beranda-kangen" data-action="go-lepas">
+                <span class="beranda-kangen-fan" aria-hidden="true">
+                  ${
+                    kangenPhotos.length
+                      ? kangenPhotos.map((it) => `<span class="beranda-kangen-photo"><img src="${escapeHtml(it.photo)}" alt="" loading="lazy" /></span>`).join('')
+                      : `<span class="icon-circle icon-circle--accent">${iconSvg('outline/clock', 20)}</span>`
+                  }
                 </span>
-                <span class="flex-col flex-1">
-                  <span class="text-title-medium">${rarelyUsed.length} baju belum dipakai 6 bulan</span>
-                  <span class="text-body-medium">Pakai lagi, atau lepas ke yang butuh</span>
+                <span class="flex-col beranda-kangen-text">
+                  <span class="text-title-medium">${rarelyUsed.length} baju kangen dipakai</span>
+                  <span class="text-body-medium">Nganggur 6 bulan. Pakai lagi, atau lepas ke yang butuh</span>
                 </span>
                 ${iconSvg('outline/chevron-right', 20)}
               </button>`
@@ -296,6 +329,10 @@ export function handleBerandaAction(action, el, ctx) {
       });
     }
     ctx.render();
+    return true;
+  }
+  if (action === 'beranda-open-item') {
+    ctx.navigate({ name: 'detail', itemId: el.dataset.itemId });
     return true;
   }
   if (action === 'open-look-in-padu') {

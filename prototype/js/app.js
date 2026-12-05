@@ -7,7 +7,7 @@ import { renderLemari, bindLemariEvents, handleLemariAction } from './screens/le
 import { renderTambah, bindTambahEvents, handleTambahAction, resetTambahDraft } from './screens/tambah.js';
 import { renderDetail, handleDetailAction } from './screens/detail.js';
 import { renderPadu, handlePaduAction, shuffleUnlocked } from './screens/padu.js';
-import { renderPlanner, handlePlannerAction } from './screens/planner.js';
+import { renderPlanner, bindPlannerEvents, handlePlannerAction } from './screens/planner.js';
 import { renderLepas, bindLepasEvents, handleLepasAction } from './screens/lepas.js';
 import { renderLacak, handleLacakAction } from './screens/lacak.js';
 import { renderDampak, handleDampakAction } from './screens/dampak.js';
@@ -90,7 +90,7 @@ let sheetAbort = null;
 
 sheetEl.addEventListener('close', () => {
   sheetEl.returnValue = '';
-  sheetEl.style.translate = '';
+  sheetEl.style.removeProperty('--sheet-y');
   // 'close' fires a task later: if the sheet was reopened meanwhile, keep the new content.
   if (sheetEl.open) return;
   sheetAbort?.abort();
@@ -399,6 +399,7 @@ function render({ freshScreen = false } = {}) {
   }
   if (currentRoute.name === 'beranda') bindBerandaEvents(mainEl);
   if (currentRoute.name === 'lemari') bindLemariEvents(mainEl, ctx);
+  if (currentRoute.name === 'planner') bindPlannerEvents(mainEl, ctx);
   if (currentRoute.name === 'tambah') bindTambahEvents(mainEl, ctx);
   if (currentRoute.name === 'lepas') bindLepasEvents(mainEl, ctx);
 
@@ -497,10 +498,10 @@ sheetGrabEl?.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || e.target.closest('button')) return; // a press on Tutup stays a press
   sheetGrabEl.setPointerCapture(e.pointerId);
   const scale = window.DeviceShell?.scale || 1;
-  const now = parseFloat(getComputedStyle(sheetEl).translate.split(' ')[1]) || 0; // grab it mid-return
+  const now = parseFloat(getComputedStyle(sheetEl).translate.split(' ')[1]) || 0; // grab it mid-return (px)
   sheetSettle?.cancel();
   sheetSettle = null;
-  sheetEl.style.translate = `0 ${now}px`;
+  sheetEl.style.setProperty('--sheet-y', `${now}px`);
   sheetDrag = { y0: e.clientY - now * scale, y: now, t: e.timeStamp, v: 0 };
 });
 
@@ -513,7 +514,7 @@ sheetGrabEl?.addEventListener('pointermove', (e) => {
     sheetDrag.y = y;
     sheetDrag.t = e.timeStamp;
   }
-  sheetEl.style.translate = `0 ${y}px`;
+  sheetEl.style.setProperty('--sheet-y', `${y}px`);
 });
 
 function releaseSheetDrag(e) {
@@ -527,7 +528,7 @@ function releaseSheetDrag(e) {
       sheetEl.close();
       return;
     }
-    sheetSettle = sheetEl.animate([{ translate: `0 ${y}px` }, { translate: `0 ${sheetEl.offsetHeight}px` }], {
+    sheetSettle = sheetEl.animate([{ '--sheet-y': `${y}px` }, { '--sheet-y': `${sheetEl.offsetHeight}px` }], {
       duration: parseFloat(motionToken('--dur-short-3', '200ms')),
       easing: motionToken('--ease-exit', 'ease-in'),
       fill: 'forwards',
@@ -539,15 +540,15 @@ function releaseSheetDrag(e) {
     };
     return;
   }
-  sheetEl.style.translate = '';
+  sheetEl.style.removeProperty('--sheet-y');
   if (y === 0 || reduceMotion.matches) return;
   try {
-    sheetSettle = sheetEl.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], {
+    sheetSettle = sheetEl.animate([{ '--sheet-y': `${y}px` }, { '--sheet-y': '0px' }], {
       duration: parseFloat(motionToken('--dur-spring', '350ms')),
       easing: motionToken('--ease-spring', 'ease-out'),
     });
   } catch {
-    sheetSettle = sheetEl.animate([{ translate: `0 ${y}px` }, { translate: '0 0' }], {
+    sheetSettle = sheetEl.animate([{ '--sheet-y': `${y}px` }, { '--sheet-y': '0px' }], {
       duration: 350,
       easing: 'ease-out',
     });

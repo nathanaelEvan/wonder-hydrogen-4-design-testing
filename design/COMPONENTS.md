@@ -156,3 +156,13 @@ Setiap baris: alasan dibuat = pola khusus app, tidak ada padanan di UI library.
 - Sizes: 72x72 (target), inti 56; tanpa properti
 - Colour tokens: --bg-brand-default (cincin + inti), --bg-surface-01 (celah)
 - Added: 2026-12-05 (claude, T08), reason: Button pil tidak cocok untuk shutter kamera bulat 72px.
+
+### PopSticker (prototype)
+- Use for: label stiker di Beranda/Planner ("Look hari ini", cuaca, "Hari ini", "5/7 siap"); varian lime / plain / brand, `--sm`
+- Colour tokens: --bg-accent-default + --on-accent-default, --bg-surface-01, --bg-brand-default
+- Added: 2026-12-06 (claude), reason: stiker Lemari dipakai ulang di layar lain, jadi dibuat kelas bersama (`styles/pop.css`).
+
+### PlannerCard (prototype)
+- Use for: satu hari di Planner: header (tanggal, look, acara, cuaca) + ⋮, lalu 4 foto item utuh atau slot kosong
+- Colour tokens: --bg-surface-01 / --bg-brand-subtle (hari ini), --bg-accent-default (tanggal hari ini)
+- Added: 2026-12-06 (claude), reason: baris planner lama terlalu padat; foto item harus terlihat utuh. Mengganti `planner-day-card`.

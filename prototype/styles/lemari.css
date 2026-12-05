@@ -104,9 +104,13 @@
 }
 
 .lemari-screen .lemari-rak-label {
+  /* a real pill, not a highlighter stripe: 28px tall with 12px sides, so the selected fill reads */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.75rem; /* 28 */
   color: var(--on-surface-muted);
   white-space: nowrap;
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-3);
   border-radius: var(--radius-full);
   transition: background-color var(--dur-medium) var(--ease-standard),
               color var(--dur-medium) var(--ease-standard);

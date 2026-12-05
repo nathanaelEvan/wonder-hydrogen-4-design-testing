@@ -61,22 +61,14 @@ const SKELETONS = {
         <div class="week-strip">
           ${repeat(7, () => `<div class="week-strip-day">${line('label', '0.75rem')}${line('title', '1.5rem')}</div>`)}
         </div>
-        <section class="surface-card flex-col gap-3">
-          <div class="look-today-row">
-            <div class="kartu-look look-today-card">
-              ${box('7.5rem', '8rem')}
-              <div class="flex-col">${line('title', '6rem')}${line('label', '3rem')}</div>
-            </div>
-            <div class="flex-col gap-2 look-today-info">
-              ${line('title', '70%')}
-              ${line('body', '90%')}
-              ${box('6rem', '2rem', 'skeleton-pill')}
-            </div>
-          </div>
+        <section class="beranda-hero">
+          <div class="beranda-hero-top">${box('7rem', '2rem', 'skeleton-pill')}${box('6rem', '2rem', 'skeleton-pill')}</div>
+          <div class="beranda-board">${repeat(4, () => `<span class="skeleton skeleton-box" style="--sk-w: 100%; --sk-h: auto; aspect-ratio: 1;"></span>`)}</div>
+          <div class="flex-col gap-1">${line('title', '9rem')}${line('body', '70%')}</div>
           ${button()}
         </section>
-        <div class="flex-row gap-3">${button('auto', 'flex-1')}${button('auto', 'flex-1')}</div>
-        ${box('100%', '4.5rem')}
+        <div class="beranda-tiles">${box('100%', '8rem')}${box('100%', '8rem')}</div>
+        ${box('100%', '5.5rem')}
       `,
     }),
 
@@ -108,25 +100,20 @@ const SKELETONS = {
 
   planner: () =>
     screen({
-      scrollClass: 'screen-scroll--tight',
       body: `
         <header class="flex-between gap-2 screen-header">
           <div class="flex-col">${line('headline-m', '8rem')}${line('body', '10rem')}</div>
           ${button('7rem')}
         </header>
-        <div class="flex-col gap-2">
-          ${repeat(7, (i) => `
-            <div class="planner-day-card">
-              <div class="planner-day-col">${line('label', '1.5rem')}${line('title', '1.25rem')}</div>
-              <div class="flex-row gap-3 flex-1 planner-day-main">
-                <span class="skeleton skeleton-box" style="--sk-w: 3rem; --sk-h: 3rem; border-radius: var(--radius-m);"></span>
-                <div class="flex-col flex-1" style="min-inline-size: 0;">
-                  ${line('title', NAME_WIDTHS[i % 3])}
-                  ${line('body', '56%')}
-                  ${line('label', '2.5rem')}
+        <div class="planner-list">
+          ${repeat(4, (i) => `
+            <div class="planner-card">
+                <div class="planner-card-head">
+                  <span class="skeleton skeleton-box" style="--sk-w: 3.5rem; --sk-h: 3.5rem; flex-shrink: 0;"></span>
+                  <div class="flex-col flex-1" style="min-inline-size: 0;">${line('title', NAME_WIDTHS[i % 3])}${line('body', '64%')}</div>
                 </div>
-              </div>
-              ${circle('var(--space-6)')}
+                <span></span>
+                <div class="planner-card-body"><div class="planner-pieces">${repeat(4, () => `<span class="skeleton skeleton-box" style="--sk-w: 100%; --sk-h: auto; aspect-ratio: 1;"></span>`)}</div></div>
             </div>`)}
         </div>
       `,
