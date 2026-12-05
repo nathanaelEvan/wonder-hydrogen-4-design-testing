@@ -77,3 +77,21 @@ Structure and interaction only; never a brand's look, copy or illustrations.
 - Mobbin [Lemonade Giveback](https://mobbin.com/screens/d33811b7-2490-4511-9c39-e53d655539fd) — donasi dibingkai sebagai cerita dengan angka utama. Diambil: kartu hero hijau tua dengan angka kg lime.
 - Mobbin [Alta home](https://mobbin.com/flows/94028e58-f02b-46be-a0a6-7acdb39ebd9c) — profil ringkas (sapaan + status lemari) di kepala. Diambil: baris profil inisial + jumlah baju.
 - Varian B (angka hero di kanvas tanpa kartu, stat sebagai daftar) disimpan di [T14-dampak-varian-B.jpg](variants/T14-dampak-varian-B.jpg) dan dihapus; dipilih A (hero berkartu sebagai momen reward, stat berbeda bentuk dari riwayat).
+
+## Prototype: Lemari (redesign) — 2026-12-06
+Feedback: "boring banget dan super standard"; jiwanya harus fun dan stylish. Referensi Mobbin (iOS):
+[Whering closet](https://mobbin.com/screens/c53e1545-692b-4996-87da-7ec8ccb483c6),
+[Whering stats](https://mobbin.com/screens/9b8a5d3f-6813-4ce0-817e-c853bd86c202),
+[Alta most/least worn](https://mobbin.com/screens/59eb5789-875c-4b71-979d-3639ae5884cc),
+[Alta closet grid](https://mobbin.com/screens/4250254a-98f2-438d-9072-c3a9357f48ee),
+[Finch inventory](https://mobbin.com/screens/db96ff49-4aa7-4e11-8e08-f8f8da8dcba6),
+[Tolan wardrobe](https://mobbin.com/screens/fbdfb9b3-0477-4ee2-9f31-a49f20eab9f3).
+- Whering: kategori sebagai lingkaran berfoto (bukan chip teks), stiker lime "NEW" di foto: dipakai
+  sebagai rel kategori berfoto + stiker lime miring untuk "x bln nganggur".
+- Alta "Least worn": baris horizontal baju yang jarang dipakai membuat lemari terasa hidup: jadi
+  strip "Kangen dipakai" (polaroid miring, stiker bulan) di atas grid, hanya saat filter default.
+- Alta/Vinted grid 3 kolom terasa seperti katalog toko: diganti 2 kolom staggered (tinggi 3:4 dan
+  1:1 bergantian) supaya terbaca seperti mood board, foto lebih besar.
+- Finch/Tolan: pilihan kategori yang dipilih "melompat" (tilt + ring): kategori terpilih miring -6°,
+  ring brand, label jadi stiker lime, dengan pop spring-bouncy satu kali saat dipilih.
+- Stat ringan di header (stiker "12 baju") alih-alih kartu statistik (anti-pattern 2×2 stat grid).

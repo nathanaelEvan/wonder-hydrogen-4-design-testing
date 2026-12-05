@@ -1,0 +1,354 @@
+/*
+  lemari.css: the Lemari (wardrobe) screen, "Lemari Pop" redesign.
+  Playful within the skill: lime stickers as fills (never as text colour), a photo category rail,
+  a tilted "Kangen dipakai" polaroid strip and a two-column staggered mood-board grid.
+  Semantic tokens only; 4px grid; motion from tokens, reduced-motion safe.
+*/
+
+/* ---------------------------------------------------------------- header */
+.lemari-screen .lemari-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------------------------------------------------------------- stickers */
+.lemari-screen .lemari-sticker {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  rotate: -4deg;
+}
+
+.lemari-screen .lemari-sticker--lime {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+  box-shadow: inset 0 0 0 1px var(--outline-accent);
+}
+
+.lemari-screen .lemari-sticker--brand {
+  background-color: var(--bg-brand-default);
+  color: var(--on-brand-default);
+  rotate: 3deg;
+}
+
+.lemari-screen .lemari-count {
+  rotate: -6deg;
+}
+
+/* ---------------------------------------------------------------- search */
+.lemari-screen .lemari-search {
+  margin-block-start: var(--space-1);
+}
+
+/* ---------------------------------------------------------------- category rail */
+.lemari-screen .lemari-rak {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--safe-left) var(--safe-right);
+  margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+  padding-block: var(--space-2);
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+
+.lemari-screen .lemari-rak::-webkit-scrollbar {
+  display: none;
+}
+
+.lemari-screen .lemari-rak-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-inline-size: var(--space-16);
+  border-radius: var(--radius-l);
+}
+
+.lemari-screen .lemari-rak-media {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-14);
+  block-size: var(--space-14);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background-color: var(--bg-surface-02);
+  color: var(--icon-surface-default);
+  /* the ring: canvas gap + brand edge, transparent until selected (still shows in forced colours) */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color var(--dur-medium) var(--ease-standard),
+              transform var(--dur-short-2) var(--ease-spring);
+}
+
+.lemari-screen .lemari-rak-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.lemari-screen .lemari-rak-media--semua {
+  background-color: var(--bg-accent-subtle);
+  color: var(--on-accent-subtle-default);
+}
+
+.lemari-screen .lemari-rak-media--warna {
+  background-color: var(--bg-surface-01);
+  box-shadow: inset 0 0 0 1px var(--outline-neutral);
+}
+
+.lemari-screen .lemari-rak-label {
+  color: var(--on-surface-muted);
+  white-space: nowrap;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-full);
+  transition: background-color var(--dur-medium) var(--ease-standard),
+              color var(--dur-medium) var(--ease-standard);
+}
+
+.lemari-screen .lemari-rak-item[aria-pressed="true"] .lemari-rak-media {
+  outline-color: var(--bg-brand-default);
+  transform: rotate(-6deg);
+}
+
+.lemari-screen .lemari-rak-item[aria-pressed="true"] .lemari-rak-label {
+  background-color: var(--bg-accent-default);
+  color: var(--on-accent-default);
+}
+
+.lemari-screen .lemari-rak-item:active .lemari-rak-media {
+  transform: scale(0.94);
+  transition-duration: var(--dur-short);
+}
+
+/* ---------------------------------------------------------------- sections */
+.lemari-screen .lemari-kangen,
+.lemari-screen .lemari-koleksi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.lemari-screen .lemari-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lemari-screen .lemari-section-head--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- "Kangen dipakai" polaroids */
+.lemari-screen .lemari-kangen-row {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--safe-left) var(--safe-right);
+  margin-inline: calc(-1 * var(--safe-left)) calc(-1 * var(--safe-right));
+  /* room for the tilt and the stickers so nothing clips */
+  padding-block: var(--space-3) var(--space-4);
+  padding-inline: var(--safe-left) var(--safe-right);
+}
+
+.lemari-screen .lemari-kangen-row::-webkit-scrollbar {
+  display: none;
+}
+
+.lemari-screen .lemari-polaroid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  inline-size: 8rem;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border-radius: var(--radius-l);
+  background-color: var(--bg-surface-01);
+  box-shadow: inset 0 0 0 1px var(--outline-surface-01);
+  text-align: start;
+  scroll-snap-align: start;
+  rotate: -2deg;
+  transition: transform var(--dur-short-2) var(--ease-spring), rotate var(--dur-short-2) var(--ease-spring);
+}
+
+.lemari-screen .lemari-polaroid:nth-child(even) {
+  rotate: 2deg;
+}
+
+.lemari-screen .lemari-polaroid:active {
+  rotate: 0deg;
+  transform: scale(0.97);
+  transition-duration: var(--dur-short);
+}
+
+.lemari-screen .lemari-polaroid-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--radius-m);
+  background-color: var(--bg-surface-02);
+}
+
+.lemari-screen .lemari-polaroid-media img {
+  /* out of flow, so the photo's own ratio cannot stretch the square frame */
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+}
+
+.lemari-screen .lemari-polaroid-media .lemari-sticker {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--space-2));
+  inset-inline-end: calc(-1 * var(--space-1));
+  rotate: 6deg;
+}
+
+.lemari-screen .lemari-polaroid-name {
+  color: var(--on-surface-default);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  padding-inline: var(--space-1);
+}
+
+/* ---------------------------------------------------------------- staggered grid */
+.lemari-screen .lemari-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lemari-screen .lemari-grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.lemari-screen .lemari-kartu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  text-align: start;
+  border-radius: var(--radius-l);
+  transition: transform var(--dur-short-2) var(--ease-spring);
+}
+
+.lemari-screen .lemari-kartu:active {
+  transform: scale(0.97);
+  transition-duration: var(--dur-short);
+}
+
+.lemari-screen .lemari-kartu-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background-color: var(--bg-surface-02);
+  margin-block-end: var(--space-1);
+}
+
+.lemari-screen .lemari-kartu--tall .lemari-kartu-media {
+  aspect-ratio: 3 / 4;
+}
+
+.lemari-screen .lemari-kartu-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.lemari-screen .lemari-kartu-media .lemari-sticker {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  /* at large text the sticker wraps inside the photo instead of running past the card */
+  max-inline-size: calc(100% - var(--space-4));
+  white-space: normal;
+}
+
+.lemari-screen .lemari-kartu-name,
+.lemari-screen .lemari-kartu-meta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  word-break: break-all;
+  padding-inline: var(--space-1);
+}
+
+.lemari-screen .lemari-kartu-name {
+  color: var(--on-surface-default);
+}
+
+.lemari-screen .lemari-kartu-meta {
+  color: var(--on-surface-subtle);
+}
+
+/* ---------------------------------------------------------------- selection motion
+   Each render replaces the DOM, so a fresh selection plays a one-shot keyframe (is-new / is-swapped
+   are set only on the render that follows a filter or sort change, never on typing). */
+@media (prefers-reduced-motion: no-preference) {
+  .lemari-screen .lemari-rak-item.is-new .lemari-rak-media {
+    animation: lemari-pick var(--dur-spring-bouncy) var(--ease-spring-bouncy);
+  }
+
+  .lemari-screen .lemari-rak-item.is-new .lemari-rak-label {
+    animation: lemari-fade var(--dur-medium) var(--ease-standard);
+  }
+
+  .lemari-screen .lemari-grid.is-swapped {
+    animation: lemari-swap var(--dur-medium-2) var(--ease-enter);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lemari-screen .lemari-rak-item.is-new .lemari-rak-label,
+  .lemari-screen .lemari-grid.is-swapped {
+    animation: lemari-fade var(--dur-short-3) var(--ease-standard);
+  }
+
+  .lemari-screen .lemari-rak-media,
+  .lemari-screen .lemari-polaroid,
+  .lemari-screen .lemari-kartu {
+    transition-property: outline-color, background-color, color;
+  }
+}
+
+@keyframes lemari-pick {
+  from { transform: rotate(0deg) scale(0.88); }
+  to { transform: rotate(-6deg) scale(1); }
+}
+
+@keyframes lemari-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lemari-swap {
+  from { opacity: 0; translate: 0 var(--space-3); }
+  to { opacity: 1; translate: 0 0; }
+}
