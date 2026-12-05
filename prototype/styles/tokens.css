@@ -1,0 +1,258 @@
+/*
+  tokens.css — mobile-app-design-fundamental
+  Copy into the project at setup and fill the decisions from design/DESIGN.md.
+  Sizes are rem (1rem = 16px at the default text size) so they follow the user's text settings;
+  every value lands on the 4px grid at the default size.
+
+  Colour has four tiers. Components use the SEMANTIC and COMPONENT blocks only.
+  var(--p-*) and var(--brand-*) outside the semantic block is a checker FAIL.
+*/
+
+/* ================================================================ 1. PRIMITIVES (never in components)
+   Replace with the project's palette. Neutrals are tinted a little toward the brand hue. */
+:root {
+  /* warm neutrals ("kain mentah"), tinted slightly toward the brand's yellow-green */
+  --p-neutral-0: #ffffff;
+  --p-neutral-50: #f7f5ef;
+  --p-neutral-100: #eeebe3;
+  --p-neutral-200: #e2ded3;
+  --p-neutral-300: #c9c4b7;
+  --p-neutral-400: #a09a8d;
+  --p-neutral-500: #7a7468;   /* icons and control outlines only (3:1), never text */
+  --p-neutral-550: #67625a;   /* smallest text that still clears 4.5:1 on canvas, surface-01 and -02 */
+  --p-neutral-600: #5a554b;
+  --p-neutral-700: #423e36;
+  --p-neutral-800: #2d2a25;
+  --p-neutral-900: #1d1b18;
+  --p-neutral-950: #12110f;
+  --p-lime-100: #edfbcf; --p-lime-300: #c8f169; --p-lime-400: #b2e04a;
+  --p-red-50: #fdeceb;  --p-red-600: #c62f26;  --p-red-700: #a3241c; --p-red-300: #f19b94;
+  --p-amber-50: #fdf3e1; --p-amber-700: #8a5a00; --p-amber-300: #f2c46b;
+  --p-green-50: #e7f5ec; --p-green-700: #1f7a43; --p-green-300: #86d0a1;
+  --p-blue-50: #e8f1fd;  --p-blue-700: #1f5fbf;  --p-blue-300: #93bdf3;
+}
+
+/* ================================================================ 2. BRAND (never in components)
+   One seed → tonal ramp. Placeholder teal; replace with the project's brand. */
+:root {
+  /* hijau daun, seed #1e6b45 = 600 */
+  --brand-50: #eaf4ee;
+  --brand-100: #cde6d6;
+  --brand-200: #9fcfb2;
+  --brand-300: #6bb38a;
+  --brand-400: #3f9668;
+  --brand-500: #2a7f53;
+  --brand-600: #1e6b45;
+  --brand-700: #175537;
+  --brand-800: #12422b;
+  --brand-900: #0c2f1f;
+  --brand-950: #071d13;
+}
+
+/* ================================================================ 3. SEMANTIC (light and dark)
+   {property}-{role}-{rank|prominence}-{layer}-{state}. Each token is light-dark(light, dark), so
+   one block serves both modes and color-scheme picks the value (modern-web-guidance: dark-mode).
+   Dark is designed, not inverted: layers get lighter as they nest, brand steps lighter for contrast.
+   Pressed states are a 10% (surfaces) or 12% (fills) overlay of the content colour. */
+:root {
+  color-scheme: light dark;              /* follow the system ... */
+}
+/* ... unless the app pins one: the modern-web-guidance toggle sets <meta name="color-scheme">, which
+   CSS color-scheme above would override, so map it back (dark-mode-toggle). :where() keeps it at
+   :root's specificity, so data-theme below wins if an app sets both */
+:root:where(:has(> head > meta[name="color-scheme"][content="light"])) { color-scheme: light; }
+:root:where(:has(> head > meta[name="color-scheme"][content="dark"])) { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }   /* ... or sets data-theme on <html> */
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --bg-canvas: light-dark(var(--p-neutral-50), var(--p-neutral-950));
+  --bg-surface-01: light-dark(var(--p-neutral-0), var(--p-neutral-900));
+  --bg-surface-02: light-dark(var(--p-neutral-100), var(--p-neutral-800));
+  --bg-surface-03: light-dark(var(--p-neutral-200), var(--p-neutral-700));
+  --bg-surface-01-pressed: color-mix(in oklab, var(--on-surface-default) 10%, var(--bg-surface-01));
+
+  --bg-brand-subtle: light-dark(var(--brand-50), var(--brand-900));
+  --bg-brand-default: light-dark(var(--brand-600), var(--brand-300));
+  --bg-brand-bold: light-dark(var(--brand-800), var(--brand-200));
+  --bg-brand-default-pressed: color-mix(in oklab, var(--on-brand-default) 12%, var(--bg-brand-default));
+
+  --bg-neutral-subtle: light-dark(var(--p-neutral-100), var(--p-neutral-800));
+  --bg-neutral-default: light-dark(var(--p-neutral-200), var(--p-neutral-700));
+  --bg-neutral-subtle-pressed: color-mix(in oklab, var(--on-surface-default) 10%, var(--bg-neutral-subtle));
+  --bg-selected: light-dark(var(--brand-100), var(--brand-800));
+  /* lime accent: selected chips, highlights. Fill only; text on it is on-accent */
+  --bg-accent-default: light-dark(var(--p-lime-300), var(--p-lime-300));
+  --bg-accent-subtle: light-dark(var(--p-lime-100), color-mix(in oklab, var(--p-lime-300) 20%, var(--p-neutral-900)));
+  --bg-accent-default-pressed: color-mix(in oklab, var(--p-neutral-950) 12%, var(--bg-accent-default));
+  --bg-disabled: light-dark(var(--p-neutral-100), var(--p-neutral-800));
+  --bg-overlay: color-mix(in oklab, var(--p-neutral-950) 32%, transparent);   /* Material scrim */
+  /* surfaces that stay dark in both modes: camera stage and media, the impact hero, the snackbar (inverse) */
+  --bg-media-default: var(--p-neutral-950);
+  --bg-media-flash: var(--p-neutral-0);
+  --on-media-default: var(--p-neutral-0);                 /* text on the scrim over media */
+  --bg-hero-default: light-dark(var(--brand-800), var(--brand-900));
+  --on-hero-default: var(--p-neutral-0);
+  --outline-hero: light-dark(transparent, var(--brand-700));
+  --bg-inverse-default: light-dark(var(--p-neutral-900), var(--p-neutral-800));
+  --on-inverse-default: var(--p-neutral-50);
+  --on-inverse-action: var(--brand-200);                  /* Material inverse-primary: text button on inverse */
+  --outline-inverse: light-dark(transparent, var(--p-neutral-600));
+
+  --bg-error-subtle: light-dark(var(--p-red-50), color-mix(in oklab, var(--p-red-600) 24%, var(--p-neutral-900)));
+  --bg-error-default: light-dark(var(--p-red-600), var(--p-red-300));
+  --bg-error-default-pressed: color-mix(in oklab, var(--on-surface-default) 12%, var(--bg-error-default)); /* darkens in light, lightens in dark: on-error keeps 4.5:1 */
+  --bg-warning-subtle: light-dark(var(--p-amber-50), color-mix(in oklab, var(--p-amber-700) 30%, var(--p-neutral-900)));
+  --bg-warning-default: light-dark(var(--p-amber-700), var(--p-amber-300));
+  --bg-success-subtle: light-dark(var(--p-green-50), color-mix(in oklab, var(--p-green-700) 30%, var(--p-neutral-900)));
+  --bg-success-default: light-dark(var(--p-green-700), var(--p-green-300));
+  --bg-info-subtle: light-dark(var(--p-blue-50), color-mix(in oklab, var(--p-blue-700) 30%, var(--p-neutral-900)));
+  --bg-info-default: light-dark(var(--p-blue-700), var(--p-blue-300));
+
+  --on-surface-default: light-dark(var(--p-neutral-900), var(--p-neutral-50));
+  --on-surface-muted: light-dark(var(--p-neutral-600), var(--p-neutral-300));
+  --on-surface-subtle: light-dark(var(--p-neutral-550), var(--p-neutral-400));   /* canvas to surface-02; on surface-03 use muted */
+  --on-surface-error: light-dark(var(--p-red-600), var(--p-red-300));
+  --on-brand-default: light-dark(var(--p-neutral-0), var(--brand-900));
+  --on-brand-subtle-default: light-dark(var(--brand-800), var(--brand-100));
+  --on-accent-default: light-dark(var(--p-neutral-900), var(--p-neutral-950));
+  --on-accent-subtle-default: light-dark(var(--brand-800), var(--p-lime-100));
+  --on-error-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
+  --on-warning-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
+  --on-success-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
+  --on-info-default: light-dark(var(--p-neutral-0), var(--p-neutral-950));
+  --on-error-subtle-default: light-dark(var(--p-red-700), var(--p-red-300));
+  --on-warning-subtle-default: light-dark(var(--p-amber-700), var(--p-amber-300));
+  --on-success-subtle-default: light-dark(var(--p-green-700), var(--p-green-300));
+  --on-info-subtle-default: light-dark(var(--p-blue-700), var(--p-blue-300));
+  --on-disabled: light-dark(var(--p-neutral-400), var(--p-neutral-600));
+
+  --icon-surface-default: light-dark(var(--p-neutral-800), var(--p-neutral-100));
+  --icon-surface-muted: light-dark(var(--p-neutral-500), var(--p-neutral-400));
+  --icon-action-on-surface: light-dark(var(--brand-600), var(--brand-300));
+  --icon-on-brand: light-dark(var(--p-neutral-0), var(--brand-900));
+
+  --outline-surface-01: light-dark(var(--p-neutral-200), var(--p-neutral-800));
+  --outline-neutral: light-dark(var(--p-neutral-300), var(--p-neutral-600));   /* decorative: dividers, card edges */
+  --outline-control: light-dark(var(--p-neutral-500), var(--p-neutral-500));   /* control boundaries, 3:1 (WCAG 1.4.11) */
+  --outline-focus: light-dark(var(--brand-500), var(--brand-300));
+  --outline-error: light-dark(var(--p-red-600), var(--p-red-300));
+
+  /* Shadows only on what floats (FAB, sheet, menu), none in dark mode. light-dark() takes colours
+     only, so the mode switch lives in the colour and the shadow is composed from it. The colour is
+     the ink, so it follows the neutral ramp without reaching past the semantic tier. */
+  --shadow-float-color: light-dark(color-mix(in oklab, var(--on-surface-default) 14%, transparent), transparent);
+  --shadow-float: 0 4px 12px var(--shadow-float-color);
+}
+
+/* focus ring: visible on every focusable control, never removed (3:1 against its background) */
+:focus-visible { outline: var(--focus-ring-w, 2px) solid var(--outline-focus); outline-offset: var(--focus-ring-offset, 2px); }
+
+/* ================================================================ 4. COMPONENT (semantic only)
+   One block per component, added with its COMPONENTS.md entry. Example: */
+:root {
+  --chip-bg: var(--bg-neutral-subtle);
+  --chip-on: var(--on-surface-default);
+  --chip-outline: var(--outline-control);
+  --chip-bg-pressed: var(--bg-neutral-subtle-pressed);
+  --chip-bg-selected: var(--bg-accent-default);
+  --chip-on-selected: var(--on-accent-default);
+
+  /* button: Material emphasis (filled, tonal, outlined, text) x tone (brand default, danger).
+     Destructive actions take the danger tone: outlined / text for the entry point, filled to confirm */
+  --button-bg: var(--bg-brand-default);
+  --button-on: var(--on-brand-default);
+  --button-bg-pressed: var(--bg-brand-default-pressed);
+  --button-bg-tonal: var(--bg-brand-subtle);
+  --button-on-tonal: var(--on-brand-subtle-default);
+  --button-bg-danger: var(--bg-error-default);
+  --button-on-danger: var(--on-error-default);
+  --button-bg-danger-pressed: var(--bg-error-default-pressed);
+  --button-bg-danger-tonal: var(--bg-error-subtle);
+  --button-on-danger-tonal: var(--on-error-subtle-default);
+  --button-on-danger-text: var(--on-surface-error);       /* outlined and text buttons, on surfaces */
+  --button-outline-danger: var(--outline-error);
+}
+
+/* ================================================================ grid, safe area, shape, targets */
+:root {
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-14: 3.5rem;  /* 56 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+  --space-24: 6rem;    /* 96 */
+
+  /* Sizes tied to the finger or the screen edge, not to text, stay in px so they do not double
+     at 200% text (modern-web-guidance allows fixed units for text-independent spacing). */
+  /* screen safe area: 16px, or the device inset when larger */
+  --safe-x: 16px;
+  --safe-left: max(var(--safe-x), env(safe-area-inset-left, 0px));
+  --safe-right: max(var(--safe-x), env(safe-area-inset-right, 0px));
+  /* --app-inset-top / --app-inset-bottom come from device-shell.css (status bar, gesture area) */
+
+  --target: 48px;          /* minimum touch target */
+  --size-icon-s: 16px; --size-icon-m: 20px; --size-icon-l: 24px; /* sizes; --icon-* is the colour tier */
+
+  /* minimum sizes of things that hold text: use with min-block-size, never height, so they grow
+     with the text (modern-web-guidance: typography) */
+  --control-min: 2.5rem;   /* 40: button */
+  --field-min: 3.5rem;     /* 56: text field */
+  --row-1-min: 3.5rem;     /* 56: one-line list row */
+  --row-2-min: 4.5rem;     /* 72: two-line list row */
+  --row-3-min: 5.5rem;     /* 88: three-line list row */
+  --focus-ring-w: 2px;
+  --focus-ring-offset: 2px;
+
+  --radius-s: 0.5rem;      /* 8 */
+  --radius-m: 0.75rem;     /* 12: controls */
+  --radius-l: 1rem;        /* 16: cards */
+  --radius-sheet: 1.75rem; /* 28: sheet top corners */
+  --radius-full: 999px;
+
+  /* motion (references/motion.md): Material durations and easings, two linear() springs */
+  --dur-instant: 50ms;
+  --dur-short: 100ms;
+  --dur-short-2: 150ms;
+  --dur-short-3: 200ms;   /* the reduced-motion fade */
+  --dur-medium: 250ms;
+  --dur-medium-2: 300ms;
+  --dur-long: 400ms;
+  --dur-long-2: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  /* response 0.4s, damping 0.9: settles with no visible bounce */
+  --ease-spring: linear(0, 0.025, 0.088, 0.171, 0.265, 0.36, 0.452, 0.537, 0.614, 0.682, 0.741, 0.792, 0.834, 0.869, 0.898, 0.922, 0.941, 0.956, 0.968, 0.977, 0.984, 0.989, 0.993, 0.996, 1);
+  --dur-spring: 350ms;
+  /* response 0.4s, damping 0.75: a small overshoot, for rare playful moments */
+  --ease-spring-bouncy: linear(0, 0.044, 0.149, 0.283, 0.425, 0.559, 0.677, 0.777, 0.856, 0.917, 0.962, 0.992, 1.011, 1.022, 1.027, 1.028, 1.027, 1.023, 1.019, 1.015, 1.012, 1.008, 1.006, 1.004, 1);
+  --dur-spring-bouncy: 500ms;
+
+  --font-body: var(--v-font-body, "Plus Jakarta Sans", system-ui, sans-serif);
+  --font-heading: var(--v-font-heading, var(--font-body));
+}
+
+/* ================================================================ type: Lemari Pop scale (DESIGN.md, final)
+   Plus Jakarta Sans, 400 and 700 only. Line heights are all multiples of 4px. */
+.text-display         { font: 700 2.5rem/3rem var(--font-heading); letter-spacing: -0.02em; }
+.text-headline-large  { font: 700 2rem/2.5rem var(--font-heading); letter-spacing: -0.01em; }
+.text-headline-medium { font: 700 1.75rem/2.25rem var(--font-heading); letter-spacing: -0.01em; }
+.text-headline-small  { font: 700 1.5rem/2rem var(--font-heading); letter-spacing: normal; }
+.text-title-large     { font: 700 1.25rem/1.75rem var(--font-heading); letter-spacing: normal; }
+.text-title-medium    { font: 700 1rem/1.5rem var(--font-body); letter-spacing: normal; }
+.text-title-small     { font: 700 0.875rem/1.25rem var(--font-body); letter-spacing: normal; }
+.text-body-large      { font: 400 1rem/1.5rem var(--font-body); letter-spacing: normal; }
+.text-body-medium     { font: 400 0.875rem/1.25rem var(--font-body); letter-spacing: normal; }
+.text-label-large     { font: 700 0.875rem/1.25rem var(--font-body); letter-spacing: 0.01em; }
+.text-label-medium    { font: 700 0.75rem/1rem var(--font-body); letter-spacing: 0.02em; }
+.text-label-small     { font: 400 0.75rem/1rem var(--font-body); letter-spacing: 0.02em; }
+
+.tabular { font-variant-numeric: tabular-nums; }

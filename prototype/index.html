@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="text-scale" content="scale" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('lemari-muter-color-scheme');
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme || 'light dark';
+    } catch (_) {}
+  </script>
+  <title>Lemari Muter</title>
+  <meta name="description" content="Lemari digital untuk dapat look baru tanpa beli baju baru, rencanakan minggu, dan lepas baju yang tidak terpakai dengan jelas ke mana perginya." />
+  <meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./device-shell/device-shell.css" />
+  <script src="./device-shell/device-shell.js"></script>
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="dsh" data-device-shell data-width="412" data-height="915">
+    <div class="dsh-screen">
+      <div id="app" data-app-root class="app-shell">
+        <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+        <main id="main-content" class="app-main" tabindex="-1"></main>
+        <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi utama" hidden></nav>
+        <div id="snackbar-region" class="snackbar-region" aria-live="polite" aria-atomic="true"></div>
+        <div id="app-announcer" class="visually-hidden" role="status" aria-atomic="true"></div>
+
+        <!-- Native modal bottom sheet -->
+        <dialog id="app-sheet" class="bottom-sheet" closedby="any" aria-labelledby="sheet-title">
+          <div class="sheet-grab" data-shell-nodrag>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-header">
+              <div class="sheet-header-text">
+                <h2 id="sheet-title" class="text-headline-small sheet-title"></h2>
+                <p id="sheet-subtitle" class="text-body-medium sheet-subtitle" hidden></p>
+              </div>
+              <form method="dialog">
+                <button type="submit" class="icon-btn" aria-label="Tutup">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="icon"><path d="M5.5 5.5L18.5 18.5M18.5 5.5L5.5 18.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+          <div id="sheet-body" class="sheet-body"></div>
+        </dialog>
+
+        <!-- Native modal confirmation dialog -->
+        <dialog id="app-dialog" class="modal-dialog" closedby="any" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+          <h2 id="dialog-title" class="text-headline-small dialog-title"></h2>
+          <p id="dialog-body" class="text-body-medium dialog-body"></p>
+          <form method="dialog" class="dialog-actions">
+            <button type="submit" value="cancel" class="btn btn-text" id="dialog-cancel-btn" autofocus>Batal</button>
+            <button type="submit" value="confirm" class="btn btn-danger-filled" id="dialog-confirm-btn">Hapus</button>
+          </form>
+        </dialog>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

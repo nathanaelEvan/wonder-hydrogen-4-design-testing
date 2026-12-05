@@ -87,6 +87,17 @@
   --bg-accent-default-pressed: color-mix(in oklab, var(--p-neutral-950) 12%, var(--bg-accent-default));
   --bg-disabled: light-dark(var(--p-neutral-100), var(--p-neutral-800));
   --bg-overlay: color-mix(in oklab, var(--p-neutral-950) 32%, transparent);   /* Material scrim */
+  /* surfaces that stay dark in both modes: camera stage and media, the impact hero, the snackbar (inverse) */
+  --bg-media-default: var(--p-neutral-950);
+  --bg-media-flash: var(--p-neutral-0);
+  --on-media-default: var(--p-neutral-0);                 /* text on the scrim over media */
+  --bg-hero-default: light-dark(var(--brand-800), var(--brand-900));
+  --on-hero-default: var(--p-neutral-0);
+  --outline-hero: light-dark(transparent, var(--brand-700));
+  --bg-inverse-default: light-dark(var(--p-neutral-900), var(--p-neutral-800));
+  --on-inverse-default: var(--p-neutral-50);
+  --on-inverse-action: var(--brand-200);                  /* Material inverse-primary: text button on inverse */
+  --outline-inverse: light-dark(transparent, var(--p-neutral-600));
 
   --bg-error-subtle: light-dark(var(--p-red-50), color-mix(in oklab, var(--p-red-600) 24%, var(--p-neutral-900)));
   --bg-error-default: light-dark(var(--p-red-600), var(--p-red-300));

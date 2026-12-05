@@ -1,0 +1,20 @@
+{
+  "name": "Lemari Muter",
+  "short_name": "Lemari Muter",
+  "description": "Lemari digital untuk gaya baru tanpa beli baju baru dan lepas baju dengan jelas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
