@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves the static prototype (no server code).
+// Account id and API token come from the environment (CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN),
+// never from this file: the repository is public.
+{
+  "name": "lemari-muter",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./prototype"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}

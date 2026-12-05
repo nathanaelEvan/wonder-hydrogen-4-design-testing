@@ -1,0 +1,85 @@
+name: CI/CD
+
+# Checks every push and pull request; deploys the prototype to Cloudflare Workers from main.
+# Secrets (repository settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   token with the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
+# Without them the checks still run and the deploy step is skipped with a notice.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check prototype
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: JavaScript syntax
+        run: |
+          find prototype -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Web manifest is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('prototype/manifest.webmanifest','utf8'))"
+
+      - name: Design check (mobile-app-design-fundamental, full matrix)
+        env:
+          CHECK_OUT: ${{ runner.temp }}/design-check
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          # one retry: a render caught mid screen-enter animation can misreport positions once
+          bash scripts/check-design.sh --full || bash scripts/check-design.sh --full
+
+      - name: Upload design check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-check
+          path: ${{ runner.temp }}/design-check
+          retention-days: 14
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://lemari-muter.nathanaelyehudaevan.workers.dev
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip when Cloudflare secrets are missing
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set, deploy skipped."
+
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --message "${{ github.sha }}"
